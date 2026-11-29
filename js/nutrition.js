@@ -17,6 +17,16 @@
   const HERB = { d: 0.25, b: 30, h: 10, e: 1, lf: 0.3, st: 15 };
   const T = [
     // ---- not eaten / no calories ----
+    [/pesto/, 418, 5, 6, 42, 1.5, 1, 650, { d: 1.0 }],
+    [/pizza sauce/, 50, 1.5, 8, 1.5, 2, 5, 400, { d: 1.05 }],
+    [/coleslaw/, 150, 1, 13, 10, 1.8, 10, 250, {}],
+    [/gorgonzola|blue cheese|fontina|brick cheese/, 360, 22, 1, 30, 0, 0.5, 900, {}],
+    [/veggie (burger )?patt|burger patt/, 190, 9, 22, 7, 6, 2, 450, { e: 90 }],
+    [/barbecue sauce|bbq sauce/, 170, 1, 40, 0.6, 1, 33, 1000, { d: 1.1 }],
+    [/teriyaki/, 89, 6, 16, 0, 0, 14, 3800, { d: 1.15 }],
+    [/\bcress\b|watercress/, 32, 2.6, 5.5, 0.7, 1.1, 4, 14, { h: 10 }],
+    [/hoagie rolls?|sub rolls?/, 270, 9, 50, 3.5, 2.5, 5, 500, { e: 90 }],
+    [/giardiniera|pickled vegetables/, 25, 1, 4, 0.5, 2, 2, 1100, {}],
     [/charcoal|banana lea|corn husk|silver leaf|food colou?r|gel food/, 0, 0, 0, 0, 0, 0, 0, { z: 1 }],
     [/\bice\b(?! cream)|ice cubes|crushed ice|\bwater\b(?! chestnut)|soda water|rose water|kewra|orange blossom|cream of tartar/, 0, 0, 0, 0, 0, 0, 2, { d: 1 }],
     [/\b(tea|coffee|espresso|matcha|hibiscus|rose petals)\b/, 2, 0.1, 0.3, 0, 0, 0, 2, { d: 0.5, e: 2 }],

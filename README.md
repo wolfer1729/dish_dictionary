@@ -2,12 +2,12 @@
 
 A world recipe app that teaches a complete beginner to cook like a professional, and runs **completely offline** on your PC.
 
-- **1056 dishes from 123 countries**: 470 Indian (dhaba, Mughlai, tandoori, South Indian, Indo-Chinese, chaat, ghar ka khana, mithai, from 41 states, cities and regions) and 124 Continental.
-- **800 pure-veg dishes**, plus 169 with egg. There are **no beef or veal dishes**, and a built-in guard rejects any recipe containing them.
+- **1092 dishes from 123 countries**: 476 Indian (dhaba, Mughlai, tandoori, South Indian, Indo-Chinese, chaat, ghar ka khana, mithai, from 41 states, cities and regions) and 150 Continental.
+- **826 pure-veg dishes**, plus 179 with egg. There are **no beef or veal dishes**, and a built-in guard rejects any recipe containing them.
 - **Every course**: mains, soups, starters, salads, sides, chutneys and dips, breads, breakfasts, snacks and street food, desserts and drinks.
 - **Nutrition for every dish**: calories, protein, carbs, fat, fibre, sugar and sodium per serving or for the whole recipe, with filters and sorting.
-- **242 dishes with 5 ingredients or less** (salt, pepper, oil and water don't count), plus a set of easy weeknight dinners.
-- **Regional styles**: 133 dish families (dosa, biryani, dal, pancakes, noodles…) link the same dish as cooked in different regions, with notes on other local versions.
+- **250 dishes with 5 ingredients or less** (salt, pepper, oil and water don't count), plus a set of easy weeknight dinners.
+- **Regional styles**: 135 dish families (dosa, biryani, dal, pancakes, noodles…) link the same dish as cooked in different regions, with notes on other local versions.
 - **Reference photos**: freely licensed photos from Wikimedia Commons, stored locally with author and license credit.
 
 No build step and no dependencies: plain HTML, CSS and JavaScript.
