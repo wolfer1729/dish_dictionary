@@ -1149,6 +1149,28 @@
   ADD('dal', ['dal-shorba']);
   ADD('peru', ['chupe-de-quinoa']);
 
+  /* ---------------- batch 14 ---------------- */
+  F('pickles', 'Indian pickles (achar)', ['nimbu-achar', 'aam-ka-achar', 'gajar-mooli-achar', 'hari-mirch-achar', 'avakaya'], [
+    ['Kerala', 'Naranga achar: lime pickle with gingelly oil and fenugreek.'],
+    ['Gujarat', 'Chhundo: sweet grated-mango pickle cooked in the sun.'],
+    ['Bengal', 'Kasundi: pungent fermented mustard relish.'],
+  ]);
+  ADD('gourds', ['tinda-masala', 'bharwan-karela', 'turai-sabzi', 'beerakaya-pachadi']);
+  ADD('potato', ['arbi-fry', 'aloo-baingan', 'aloo-shimla-mirch', 'dahi-aloo']);
+  ADD('brinjal', ['aloo-baingan']);
+  ADD('mixed-veg', ['khatta-meetha-kaddu', 'gajar-matar', 'patta-gobhi', 'kathal-sabzi', 'suran-fry', 'gawar-sabzi']);
+  ADD('south-veg-sides', ['beans-poriyal', 'vazhakkai-fry']);
+  ADD('yogurt-curry', ['dahi-aloo']);
+  ADD('mushrooms', ['mushroom-matar']);
+  ADD('tofu', ['meal-maker-curry']);
+  ADD('dal', ['dhuli-urad-dal', 'lauki-chana-dal', 'moong-dal-fry']);
+  ADD('chutney', ['pudina-chutney', 'lehsun-chutney', 'vengaya-chutney', 'beerakaya-pachadi']);
+  ADD('upma', ['semiya-upma', 'bread-upma']);
+  ADD('eggs', ['egg-bhurji']);
+  ADD('fried-breads', ['puri-masala']);
+  ADD('gram-flour', ['oats-chilla']);
+  ADD('pancakes', ['oats-chilla']);
+
   /* ---------------- index ---------------- */
   DD.familyOf = {};
   for (const f of DD.FAMILIES) {

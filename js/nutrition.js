@@ -30,6 +30,7 @@
     [/porcini|dried mushrooms?/, 300, 30, 50, 3, 20, 0, 25, { d: 0.35 }],
     [/parsnips?|burdock|gobo/, 75, 1.2, 18, 0.3, 4.9, 4.8, 10, { e: 150 }],
     [/barley/, 352, 9.9, 78, 1.2, 15.6, 0.8, 9, { d: 0.8 }],
+    [/taro root|\barbi\b|colocasia root|eddoes?/, 112, 1.5, 26, 0.2, 4.1, 0.4, 11, {}],
     [/charcoal|banana lea|corn husk|silver leaf|food colou?r|gel food/, 0, 0, 0, 0, 0, 0, 0, { z: 1 }],
     [/\bice\b(?! cream)|ice cubes|crushed ice|\bwater\b(?! chestnut)|soda water|rose water|kewra|orange blossom|cream of tartar/, 0, 0, 0, 0, 0, 0, 2, { d: 1 }],
     [/\b(tea|coffee|espresso|matcha|hibiscus|rose petals)\b/, 2, 0.1, 0.3, 0, 0, 0, 2, { d: 0.5, e: 2 }],
