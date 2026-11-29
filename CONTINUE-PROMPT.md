@@ -42,8 +42,17 @@ Stop at about 1,250 dishes and ask me whether to go on. On 2026-11-29 the app ha
 
 **Second track: detailed steps + Telugu recipe text (the user asked for this on 2026-11-29)**
 Already done: tappable ingredients with an ingredient guide (`js/data/ingredients-*.js`, `#/ingredients`), a Telugu switch for menus and labels (`js/data/te.js`, `js/i18n.js`, the అ/EN button), and the Chef's library (`js/data/chef-*.js`, `#/chef`, 95 preparations).
-Progress: `node tools/detailcheck.js` prints how many dishes are done (72 of 512 Indian dishes on 2026-11-29, batches detail-1 to detail-5). Dishes whose English steps are already detailed can get Telugu only (no `steps` field). Register each new file with `node tools/add-detail.js N`.
-Still to do, batch by batch, Indian dishes first:
-- Rewrite each dish's steps in more detail: what to look, smell and listen for, exact heat, how to tell it is done, and what to do if it goes wrong.
-- Add Telugu text for the same dishes (dish name, short description and steps), and show it when the language is Telugu. Unknown text must stay English.
-- Add new interface labels to `js/data/te.js`, and check with `node tools/uitext.js ROOT OUT BROWSER te` and `DD_LANG=te node tools/mobile-audit.js ...`.
+Progress on 2026-11-29: 86 of 512 Indian dishes done, in `js/data/detail-1.js` to `detail-6.js`. Run `node tools/detailcheck.js` for the current count.
+
+**To continue this track, do the next batch (about 14 dishes) like this:**
+1. List the Indian veg dishes not done yet (dishes whose id is not in `DD.DETAIL`). Pick well-known ones first. Next up: chilli-paneer, veg-hakka-noodles, dhokla, pani-puri, aloo-tikki-chaat, bhel-puri, misal-pav, rasgulla, jalebi, gajar-halwa, mysore-masala-dosa, rava-dosa, neer-dosa, puliyogare, tomato-rice, avial.
+2. Print their current recipes: `node tools/dumpdish.js id id ...`.
+3. Write `js/data/detail-7.js` (copy the format of `detail-6.js`): `DD.detail(id, { steps, te: { name, desc, steps } })`.
+   - If a dish's English steps are short (2–3 lines), write new detailed `steps`: what to look, smell and listen for, the heat, how to tell it is done, and how to fix mistakes. Keep them consistent with the dish's ingredient list.
+   - If the English steps are already detailed, leave out `steps` and write Telugu only.
+   - Telugu steps are `[title, text, tip]`, one for each English step, in the same order. Add a Telugu tip wherever the English step has a tip. Technique links work in Telugu too: `[[tadka|తాలింపు]]`.
+4. Register the file with `node tools/add-detail.js 7`. Then run `node tools/validate.js .`, `node tools/detailcheck.js` (it must say NO PROBLEMS), and the e2e and offline tests.
+5. Look at one Telugu dish page on a phone: `DD_LANG=te DD_DISH=<id> node tools/mobile-audit.js ROOT OUT BROWSER 360 1 steps`, then open `tools/out/mob/360-steps.jpg`.
+6. Commit, and ask me before pushing.
+- New interface labels go in `js/data/te.js`. Check them with `node tools/uitext.js ROOT OUT BROWSER te`.
+- When writing regex patterns into `te.js` with a script, check that the backslashes survive (`\d`, not `d`). This broke three times.
