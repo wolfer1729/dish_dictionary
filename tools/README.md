@@ -21,3 +21,8 @@ Helper scripts used to add dishes, check them and fetch photos. Run them with No
 | `sheet2.js ROOT OUT CHROME id,id,… tag` | Makes contact-sheet images of downloaded photos for checking by eye. |
 | `b5fix2.js` | Template: set `bad` to dish ids whose photos are wrong, run it to delete them and add them to `rejected.json`. |
 | `apply-batch11.js` | Example of registering a new data file (index.html, sw.js cache version, validator, regional families). |
+
+## Telugu (తెలుగు) interface
+- Labels live in `js/data/te.js` (`DD.TE` exact labels, `DD.TE_PAT` labels with numbers). `js/i18n.js` swaps them in as screens render; unknown text stays English.
+- `node uitext.js ROOT OUT BROWSER te` lists every string still in English on each screen (`out/uitext-missing.json`); run without `te` to dump all interface text.
+- `DD_LANG=te node mobile-audit.js ...` runs the phone audit and screenshots in Telugu.

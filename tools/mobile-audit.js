@@ -74,7 +74,7 @@ function audit() {
   const base = 'file:///' + path.resolve(ROOT, 'index.html').replace(/\\/g, '/');
   for (const w of WIDTHS.split(',').map(Number)) {
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: 780, deviceScaleFactor: 2, mobile: true });
-    await send('Page.navigate', { url: base + '#/' }); await sleep(1500);
+    await send('Page.navigate', { url: base + '#/' }); await sleep(1500); if (process.env.DD_LANG) { await ev('(() => { const p = JSON.parse(localStorage.getItem("dd:prefs") || "{}"); p.lang = "' + process.env.DD_LANG + '"; localStorage.setItem("dd:prefs", JSON.stringify(p)); location.reload(); })()'); await sleep(1800); }
     for (const [name, hash, act] of ROUTES) {
       if (ONLY && !ONLY.split(',').includes(name)) continue;
       await send('Page.navigate', { url: base + hash }); await sleep(1300);

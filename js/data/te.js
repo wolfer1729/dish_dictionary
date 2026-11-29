@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Telugu interface text. Keys are the exact English label (without leading emoji
+   or trailing punctuation); anything not listed simply stays in English.
+   Recipe text (descriptions, steps) is translated separately, batch by batch.
+   ========================================================================== */
+'use strict';
+DD.TE = {
+  /* ---- top bar, menus, tabs ---- */
+  'Explore': 'వెతకండి', 'Countries': 'దేశాలు', 'What can I cook': 'ఏం వండగలను', 'Cooking school': 'వంట బడి', 'Planner': 'ప్లానర్',
+  'Shopping': 'షాపింగ్', 'My kitchen': 'నా వంటగది', 'Home': 'హోమ్', 'Fridge': 'ఫ్రిజ్', 'Learn': 'నేర్చుకోండి', 'Me': 'నేను',
+  'Veg': 'వెజ్', 'Search': 'వెతుకు', 'Search everything': 'అన్నీ వెతకండి', 'Skip to content': 'విషయానికి వెళ్ళండి',
+  'Show only pure vegetarian dishes': 'శుద్ధ శాకాహార వంటకాలు మాత్రమే చూపించు', 'Switch metric / US units': 'మెట్రిక్ / US కొలతలు మార్చండి',
+  'Switch light / dark theme': 'లైట్ / డార్క్ థీమ్ మార్చండి', 'Switch theme': 'థీమ్ మార్చండి', 'Close': 'మూసివేయి', 'Back': 'వెనక్కి',
+  'Dish Dictionary home': 'డిష్ డిక్షనరీ హోమ్', 'Language': 'భాష', 'Switch to English': 'ఇంగ్లీష్‌కి మార్చండి',
+
+  /* ---- home ---- */
+  "The world's kitchen, explained": 'ప్రపంచ వంటగది, సులభంగా', 'Cook the whole world,': 'ప్రపంచమంతా వండండి,', 'one dish at a time': 'ఒక్కో వంటకంతో',
+  'Surprise me': 'ఏదైనా చూపించు', 'Cook from my fridge': 'ఫ్రిజ్‌లో ఉన్నవాటితో వండండి', 'Start cooking school': 'వంట బడి మొదలుపెట్టండి',
+  'Add your recipe': 'మీ వంటకం చేర్చండి', "What's the situation": 'ఇప్పుడు సందర్భం ఏమిటి', "Pick a moment and we'll find the right dish": 'ఒక సందర్భం ఎంచుకోండి, సరైన వంటకం మేం చూపిస్తాం',
+  'Tight budget': 'తక్కువ బడ్జెట్', 'Cheap ingredients, big flavor': 'చౌక పదార్థాలు, గొప్ప రుచి', 'Eating light': 'తేలికగా తినాలి', 'Fresh and good for you': 'తాజాగా, ఆరోగ్యంగా',
+  'Plant-based': 'మొక్కల ఆధారితం', 'Vegan dishes from everywhere': 'అన్ని దేశాల వీగన్ వంటకాలు', 'Kids at the table': 'పిల్లల కోసం', 'Mild and friendly flavors': 'తక్కువ కారం, అందరికీ నచ్చే రుచి',
+  'Soups, stews and slow pots': 'సూప్‌లు, కూరలు, నెమ్మదిగా ఉడికేవి', 'Scorching hot': 'బాగా ఎండగా ఉంది', 'Cool, fresh, no oven': 'చల్లగా, తాజాగా, ఓవెన్ లేకుండా',
+  'Impress someone': 'ఎవరినైనా మెప్పించాలి', 'Showstoppers worth the effort': 'కష్టానికి తగిన అద్భుత వంటకాలు', 'Bring the heat': 'కారం కావాలి', 'Fiery dishes for chili lovers': 'కారం ఇష్టపడేవారికి',
+  'Something sweet': 'ఏదైనా తీపి', 'Desserts and treats': 'స్వీట్లు, డెజర్ట్‌లు', 'First time cooking': 'మొదటిసారి వంట', 'Beginner-proof recipes': 'కొత్తవారికి సులువైన వంటకాలు',
+  'Meal prep Sunday': 'ఆదివారం ముందస్తు వంట', 'Keeps well all week': 'వారమంతా నిల్వ ఉంటుంది', 'Dish of the day': 'ఈ రోజు వంటకం', 'See the recipe': 'వంటకం చూడండి', 'Cook it now': 'ఇప్పుడే వండండి',
+  'Travel by region': 'ప్రాంతాల వారీగా ప్రయాణం', 'Every cuisine has its own logic. Pick a destination': 'ప్రతి వంటకళకు తనదైన పద్ధతి ఉంది. ఒక గమ్యం ఎంచుకోండి',
+  'The Indian kitchen': 'భారతీయ వంటగది', 'Straight from the dhaba': 'నేరుగా ధాబా నుండి', 'Continental classics': 'కాంటినెంటల్ వంటకాలు',
+  'One dish, many regions': 'ఒకే వంటకం, ఎన్నో ప్రాంతాలు', 'The same idea cooked differently from state to state and country to country': 'ఒకే వంటకం రాష్ట్రానికో రకంగా, దేశానికో రకంగా',
+  'Browse by course': 'భోజనం భాగాల వారీగా', 'From the first sip to the last spoon': 'మొదటి గుటక నుండి చివరి చెంచా వరకు', 'recipes': 'వంటకాలు',
+  'Crave a taste': 'ఏ రుచి కావాలి', "Start from the flavor you're in the mood for": 'మీకు నచ్చిన రుచితో మొదలుపెట్టండి', 'Zero to confident cook': 'సున్నా నుండి నమ్మకమైన వంటవారి వరకు',
+  "The Beginner's Path": 'కొత్తవారి దారి', 'Start the path': 'దారి మొదలుపెట్టండి', 'Ready in 30 minutes': '30 నిమిషాల్లో రెడీ', 'Fast enough for a Tuesday': 'పని రోజుకి సరిపడా వేగంగా',
+  'ingredients or less': 'లేదా అంతకంటే తక్కువ పదార్థాలు', 'Comfort from around the world': 'ప్రపంచం నలుమూలల నుండి హాయినిచ్చే వంటకాలు', 'Bowls and pots that feel like a hug': 'కౌగిలిలా హాయినిచ్చే గిన్నెలు',
+  'Protein-packed vegetarian': 'ప్రోటీన్ నిండిన శాకాహారం', 'Open my kitchen': 'నా వంటగది తెరవండి', 'See all': 'అన్నీ చూడండి', 'All Indian': 'అన్ని భారతీయ వంటకాలు',
+  'Your culinary passport is empty': 'మీ వంటల పాస్‌పోర్ట్ ఖాళీగా ఉంది', 'Open in Explore': 'వెతుకులో తెరవండి',
+
+  /* ---- labels used everywhere (courses, tastes, diet, level, styles, methods, situations) ---- */
+  'Main course': 'ప్రధాన వంటకం', 'Soup & stew': 'సూప్ & కూర', 'Starter & small plate': 'స్టార్టర్', 'Salad': 'సలాడ్', 'Side dish': 'సైడ్ డిష్',
+  'Breakfast & brunch': 'టిఫిన్ & బ్రంచ్', 'Snack & street food': 'చిరుతిండి & వీధి వంటలు', 'Bread & dough': 'రొట్టెలు & పిండి', 'Sauce & dip': 'సాస్ & డిప్',
+  'Dessert & sweet': 'స్వీట్లు & డెజర్ట్', 'Drink': 'పానీయం',
+  'Savory': 'ఉప్పగా', 'Umami': 'ఉమామి', 'Spicy': 'కారంగా', 'Sweet': 'తీపి', 'Tangy & sour': 'పుల్లగా', 'Rich & creamy': 'చిక్కగా, క్రీమీగా', 'Fresh & herby': 'తాజా ఆకుల రుచి',
+  'Warm spices': 'మసాలా రుచి', 'Smoky': 'పొగ రుచి', 'Bitter': 'చేదు',
+  'Vegetarian': 'శాకాహారం', 'Vegan': 'వీగన్', 'Pescatarian': 'చేపలు మాత్రమే', 'Gluten-free': 'గ్లూటెన్ లేనిది', 'Dairy-free': 'పాల పదార్థాలు లేనిది', 'Nut-free': 'గింజలు లేనిది',
+  'High protein': 'అధిక ప్రోటీన్', 'Non-vegetarian': 'మాంసాహారం', 'Contains egg': 'గుడ్డు ఉంది', 'Egg': 'గుడ్డు',
+  'Beginner': 'కొత్తవారు', 'Intermediate': 'మధ్యస్థం', 'Advanced': 'నిపుణులు',
+  'Dhaba style': 'ధాబా స్టైల్', 'Continental': 'కాంటినెంటల్', 'Mughlai & royal': 'మొఘలాయి & రాజభోజనం', 'Tandoori': 'తందూరి', 'South Indian': 'దక్షిణ భారతం',
+  'Indo-Chinese': 'ఇండో-చైనీస్', 'Chaat & street': 'చాట్ & వీధి వంటలు', 'Ghar ka khana': 'ఇంటి భోజనం', 'Restaurant style': 'హోటల్ స్టైల్', 'Mithai & sweets': 'మిఠాయిలు & స్వీట్లు',
+  'Stir-fry': 'వేపుడు (స్టర్-ఫ్రై)', 'Sauté / pan-fry': 'పెనంపై వేయించడం', 'Simmer & boil': 'ఉడికించడం', 'Braise & stew': 'నెమ్మదిగా ఉడికించిన కూర', 'Roast & bake': 'రోస్ట్ & బేక్',
+  'Grill & char': 'గ్రిల్ & కాల్చడం', 'Deep-fry': 'నూనెలో వేయించడం', 'Steam': 'ఆవిరి', 'No-cook': 'వండకుండా', 'Baking (pastry/bread)': 'బేకింగ్ (పేస్ట్రీ/బ్రెడ్)',
+  'Ready in 30 min': '30 ని.లో రెడీ', 'Weeknight': 'పని రోజు రాత్రి', 'Comfort food': 'హాయినిచ్చే భోజనం', 'Budget': 'తక్కువ ఖర్చు', 'Feeds a crowd': 'ఎక్కువ మందికి',
+  'Date night': 'ప్రత్యేక విందు', 'Impress guests': 'అతిథులను మెప్పించడానికి', 'Kid friendly': 'పిల్లలకు నచ్చేది', 'Meal prep': 'ముందుగా వండి ఉంచేది', 'One pot': 'ఒకే గిన్నెలో',
+  'Light & healthy': 'తేలికగా, ఆరోగ్యంగా', 'Hot day': 'ఎండ రోజు', 'Cold day': 'చలి రోజు', 'Rainy day': 'వాన రోజు', 'Weekend brunch': 'వారాంతపు బ్రంచ్',
+  'Festive': 'పండుగ', 'Festival': 'పండుగ', 'Lunch box': 'లంచ్ బాక్స్', 'Fasting': 'ఉపవాసం',
+  'None': 'లేదు', 'Mild': 'తక్కువ కారం', 'Medium': 'మధ్యస్థ కారం', 'Hot': 'ఎక్కువ కారం', 'Fiery': 'చాలా కారం',
+  'breakfast': 'టిఫిన్', 'lunch': 'మధ్యాహ్న భోజనం', 'dinner': 'రాత్రి భోజనం', 'Breakfast': 'టిఫిన్', 'Lunch': 'మధ్యాహ్న భోజనం', 'Dinner': 'రాత్రి భోజనం',
+
+  /* ---- regions ---- */
+  'South Asia': 'దక్షిణాసియా', 'East Asia': 'తూర్పు ఆసియా', 'Southeast Asia': 'ఆగ్నేయాసియా', 'Middle East': 'మధ్యప్రాచ్యం', 'Africa': 'ఆఫ్రికా', 'Europe': 'యూరప్',
+  'North America': 'ఉత్తర అమెరికా', 'Latin America': 'లాటిన్ అమెరికా', 'Caribbean': 'కరేబియన్', 'Oceania': 'ఓషియానియా', 'Central Asia': 'మధ్య ఆసియా',
+  'Middle East & Central Asia': 'మధ్యప్రాచ్యం & మధ్య ఆసియా',
+
+  /* ---- explore & filters ---- */
+  'Find the perfect dish': 'సరైన వంటకం కనుక్కోండి', 'Filters': 'ఫిల్టర్లు', 'Total time': 'మొత్తం సమయం', 'Max heat': 'గరిష్ఠ కారం', 'Course': 'భోజనం భాగం', 'Region': 'ప్రాంతం',
+  'Country': 'దేశం', 'Cooking method': 'వండే పద్ధతి', 'Method': 'తయారీ విధానం', 'Indian style': 'భారతీయ శైలి', 'Dish family (regional styles)': 'వంటకాల కుటుంబం (ప్రాంతీయ రకాలు)',
+  'Indian state / area': 'భారత రాష్ట్రం / ప్రాంతం', 'Situation & mood': 'సందర్భం & మూడ్', 'Taste': 'రుచి', 'Diet & allergies': 'ఆహార నియమాలు & అలర్జీలు',
+  'Nutrition per serving': 'ఒక్కొక్కరికి పోషకాలు', 'Source': 'మూలం', 'Has a photo': 'ఫోటో ఉంది', 'Avoid ingredients': 'వద్దనుకునే పదార్థాలు',
+  'Comma separated. Great for allergies and dislikes': 'కామాలతో వేరు చేయండి. అలర్జీలు, ఇష్టం లేనివాటికి పనికొస్తుంది', 'Ingredients to avoid': 'వద్దనుకునే పదార్థాలు',
+  'Dish, country, ingredient': 'వంటకం, దేశం, పదార్థం', 'Sort': 'క్రమం', 'Layout': 'అమరిక', 'Grid': 'గ్రిడ్', 'List': 'జాబితా', 'Random dish from these results': 'వీటిలో ఏదో ఒక వంటకం',
+  'Clear all': 'అన్నీ తీసేయి', 'Clear': 'తీసేయి', 'Reset': 'రీసెట్', 'Apply': 'వర్తింపజేయి', 'Done': 'పూర్తయింది', 'dishes': 'వంటకాలు', 'dish': 'వంటకం',
+  'Protein 15 g+': 'ప్రోటీన్ 15 గ్రా+', 'Protein 25 g+': 'ప్రోటీన్ 25 గ్రా+', 'Protein-dense (20%+ of calories)': 'ప్రోటీన్ ఎక్కువ (కేలరీల్లో 20%+)',
+  'Under 350 kcal': '350 kcal లోపు', 'Under 500 kcal': '500 kcal లోపు', 'Low carb (under 20 g)': 'తక్కువ కార్బ్ (20 గ్రా లోపు)', 'Low fat (under 10 g)': 'తక్కువ కొవ్వు (10 గ్రా లోపు)',
+  'Low sugar (under 8 g)': 'తక్కువ చక్కెర (8 గ్రా లోపు)', 'Low sodium (under 600 mg)': 'తక్కువ సోడియం (600 మి.గ్రా లోపు)', 'Most popular': 'ఎక్కువ ఆదరణ', 'Quickest': 'త్వరగా అయ్యేవి',
+  'Name A–Z': 'పేరు A–Z', 'Easiest': 'సులువైనవి', 'Fewest ingredients': 'తక్కువ పదార్థాలు', 'Lowest calories': 'తక్కువ కేలరీలు', 'Most protein': 'ఎక్కువ ప్రోటీన్',
+  'No dishes match': 'సరిపోయే వంటకాలు లేవు', 'Pure veg mode is on · show all': 'శుద్ధ శాకాహార మోడ్ ఆన్ · అన్నీ చూపించు', 'Save to favorites': 'ఇష్టమైనవాటిలో దాచండి',
+  'Calories per serving': 'ఒక్కొక్కరికి కేలరీలు', 'match all)': 'అన్నీ సరిపోవాలి)', 'Try “curry”, “Mexico”, “chickpeas”, “no-cook”': '“కూర”, “Mexico”, “chickpeas” వెతకండి',
+
+  /* ---- countries page ---- */
+  'Pick a country, see its dishes': 'దేశం ఎంచుకోండి, దాని వంటకాలు చూడండి', 'See dishes': 'వంటకాలు చూడండి', 'Search a country': 'దేశం వెతకండి', 'Search countries': 'దేశాలు వెతకండి',
+  'Filter further in Explore': 'వెతుకులో ఇంకా ఫిల్టర్ చేయండి', 'country': 'దేశం', 'countries': 'దేశాలు',
+
+  /* ---- dish page ---- */
+  'Ingredients': 'కావలసిన పదార్థాలు', 'Prep': 'ముందు పని', 'Cook': 'వంట', 'Total': 'మొత్తం', 'Level': 'స్థాయి', 'Heat': 'కారం', 'Serves': 'ఎంత మందికి',
+  'Start cook mode': 'వంట మోడ్ మొదలుపెట్టండి', 'Save': 'దాచండి', 'Saved': 'దాచారు', 'Plan': 'ప్లాన్', 'Add to list': 'జాబితాలో చేర్చండి', 'I cooked this': 'ఇది వండాను',
+  'Metric': 'మెట్రిక్', 'US': 'US', 'servings': 'మందికి', 'Servings': 'ఎంత మందికి', 'Fewer servings': 'తక్కువ మందికి', 'More servings': 'ఎక్కువ మందికి',
+  'Equipment': 'కావలసిన పాత్రలు', 'Flavor profile': 'రుచి వివరం', 'Nutrition': 'పోషకాలు', 'Per serving': 'ఒక్కొక్కరికి', 'Whole recipe': 'మొత్తం వంటకం',
+  'Protein': 'ప్రోటీన్', 'Carbs': 'కార్బోహైడ్రేట్లు', 'Fat': 'కొవ్వు', 'Fibre': 'పీచు', 'Fiber': 'పీచు', 'Sugar': 'చక్కెర', 'Sodium': 'సోడియం', 'of a day': 'రోజువారీలో',
+  'The story': 'కథ', 'Regional styles': 'ప్రాంతీయ రకాలు', 'Other regional versions': 'ఇతర ప్రాంతీయ రకాలు', "Skills you'll practice": 'మీరు నేర్చుకునే నైపుణ్యాలు',
+  'Tap a number to mark a step done': 'అంకెను తాకితే ఆ దశ పూర్తయినట్లు గుర్తు', 'Cook like a pro': 'నిపుణుడిలా వండండి', "Chef's secrets": 'చెఫ్ రహస్యాలు',
+  'Common mistakes': 'సాధారణ పొరపాట్లు', 'Variations & swaps': 'రకాలు & మార్పులు', 'Serve it with': 'దీనితో వడ్డించండి', 'You might also love': 'ఇవి కూడా నచ్చవచ్చు',
+  'Use my own photo': 'నా ఫోటో వాడండి', 'Print recipe': 'వంటకం ప్రింట్', 'Share': 'పంచుకోండి', 'Show nutrition for': 'పోషకాలు చూపించు',
+  'Where the calories come from': 'కేలరీలు ఎక్కడ నుండి వస్తాయి', 'Breadcrumb': 'దారి', 'source': 'మూలం', 'What is this': 'ఇది ఏమిటి',
+  'Tick items off as you gather them. This is your': 'సేకరించినవి టిక్ చేయండి. ఇదే మీ', 'mise en place': 'మీజాన్‌ప్లాస్ (ముందు ఏర్పాటు)',
+  'Tap an': 'గీత ఉన్న', 'underlined ingredient': 'పదార్థం పేరు తాకితే', 'to see what it is, its Telugu and Hindi names, and what to use instead': 'అది ఏమిటి, తెలుగు & హిందీ పేర్లు, దానికి బదులు ఏం వాడాలో తెలుస్తుంది',
+  'Before you start': 'మొదలుపెట్టే ముందు', 'Step': 'దశ', 'Tip': 'చిట్కా', 'Timer': 'టైమర్', 'Start timer': 'టైమర్ మొదలుపెట్టండి',
+
+  /* common ingredient units and prep notes */
+  'tsp': 'చిన్న చెంచా', 'tbsp': 'పెద్ద చెంచా', 'cup': 'కప్పు', 'cups': 'కప్పులు', 'pinch': 'చిటికెడు', 'piece': 'ముక్క', 'pieces': 'ముక్కలు', 'leaves': 'ఆకులు', 'cloves': 'రెబ్బలు',
+  'handful': 'గుప్పెడు', 'sprig': 'రెమ్మ', 'sprigs': 'రెమ్మలు', 'small': 'చిన్నది', 'medium': 'మధ్యస్థం', 'large': 'పెద్దది', 'to taste': 'రుచికి తగినంత', 'to taste)': 'రుచికి తగినంత)',
+  'chopped': 'తరిగినవి', 'finely chopped': 'సన్నగా తరిగినవి', 'roughly chopped': 'పెద్దగా తరిగినవి', 'sliced': 'సన్నగా కోసినవి', 'thinly sliced': 'పలుచగా కోసినవి', 'minced': 'మెత్తగా తరిగినవి',
+  'grated': 'తురిమినవి', 'divided': 'రెండు భాగాలుగా', 'optional': 'ఉంటే వేయండి', 'boiled': 'ఉడికించినవి', 'peeled': 'తొక్క తీసినవి', 'diced': 'చిన్న ముక్కలు', 'crushed': 'దంచినవి',
+  'soaked': 'నానబెట్టినవి', 'cubed': 'ముక్కలుగా', 'halved': 'సగానికి కోసినవి', 'whole': 'మొత్తం', 'for garnish': 'అలంకరణకు', 'to garnish': 'అలంకరణకు', 'for frying': 'వేయించడానికి',
+  'for deep-frying': 'నూనెలో వేయించడానికి', 'as needed': 'అవసరమైనంత', 'warm': 'గోరువెచ్చని', 'hot': 'వేడి', 'cold': 'చల్లని', 'melted': 'కరిగించినది', 'beaten': 'గిలకొట్టినది',
+
+  /* ---- cook mode ---- */
+  'Cook mode': 'వంట మోడ్', 'Exit cook mode': 'వంట మోడ్ నుండి బయటకు', 'Smaller text': 'చిన్న అక్షరాలు', 'Bigger text': 'పెద్ద అక్షరాలు', 'Read steps aloud': 'దశలు బిగ్గరగా చదవండి',
+  "I'm ready. Let's cook": 'రెడీ. వండుదాం', 'Next': 'తర్వాత', 'Previous': 'ముందు', 'Finish': 'ముగించు', 'All done': 'అంతా అయిపోయింది', 'servings · screen stays awake': 'మందికి · స్క్రీన్ ఆఫ్ అవ్వదు',
+
+  /* ---- fridge (pantry) ---- */
+  'Fridge raid': 'ఫ్రిజ్ వెతుకులాట', 'What can I cook right now': 'ఇప్పుడు ఏం వండగలను', 'I have': 'నా దగ్గర ఉన్నవి', 'Nothing yet. Add a few things': 'ఇంకా ఏమీ లేదు. కొన్ని చేర్చండి',
+  'Always count my kitchen essentials': 'నా వంటగది నిత్యావసరాలు ఎప్పుడూ లెక్కించు', 'My essentials': 'నా నిత్యావసరాలు', 'tap to edit': 'మార్చడానికి తాకండి', 'Ideas': 'ఆలోచనలు',
+  'Add': 'చేర్చు', 'Remove': 'తీసేయి', 'You can cook': 'మీరు వండగలరు', 'Almost there': 'దాదాపు అయిపోయింది', 'missing': 'లేనివి',
+
+  /* ---- ingredient guide ---- */
+  'Ingredient guide': 'పదార్థాల గైడ్', 'All': 'అన్నీ', 'Search ingredients': 'పదార్థాలు వెతకండి', 'All ingredients': 'అన్ని పదార్థాలు', 'Choose, store & use': 'ఎంచుకోవడం, నిల్వ & వాడకం',
+  'English': 'English', 'See all in Explore': 'వెతుకులో అన్నీ చూడండి',
+  'Spices': 'దినుసులు', 'Spice blends': 'మసాలా పొడులు', 'Herbs': 'ఆకుకూర మూలికలు', 'Onion, garlic, ginger & chilies': 'ఉల్లి, వెల్లుల్లి, అల్లం & మిర్చి', 'Leafy greens': 'ఆకుకూరలు',
+  'Vegetables': 'కూరగాయలు', 'Fruits & sour things': 'పండ్లు & పులుపు', 'Dals & beans': 'పప్పులు & గింజలు', 'Rice, grains & noodles': 'బియ్యం, ధాన్యాలు & నూడుల్స్', 'Flours': 'పిండ్లు',
+  'Milk, curd & eggs': 'పాలు, పెరుగు & గుడ్లు', 'Cheese': 'చీజ్', 'Oils & fats': 'నూనెలు & కొవ్వులు', 'Sugar & sweeteners': 'చక్కెర & తీపి పదార్థాలు', 'Nuts, seeds & dried fruit': 'గింజలు, విత్తనాలు & డ్రై ఫ్రూట్స్',
+  'Baking': 'బేకింగ్', 'Sauces & condiments': 'సాస్‌లు', 'Tofu & soy': 'టోఫు & సోయా', 'Flavourings': 'సువాసనలు', 'Pickles, chutneys & crunch': 'ఊరగాయలు, పచ్చళ్ళు & కరకరలు', 'Basics': 'ప్రాథమికాలు',
+
+  /* ---- learn ---- */
+  'Learn to cook like a pro': 'నిపుణుడిలా వండటం నేర్చుకోండి', 'Foundations course': 'పునాది కోర్సు', 'done': 'పూర్తి', 'Kitchen toolkit': 'వంటగది సాధనాలు',
+  'Most-used techniques': 'ఎక్కువగా వాడే పద్ధతులు', 'Fix my dish': 'నా వంటకం సరిచేయండి', 'Substitutions': 'ప్రత్యామ్నాయాలు', 'Temperature guide': 'ఉష్ణోగ్రత గైడ్',
+  'Stove heat guide': 'స్టవ్ మంట గైడ్', 'Converter': 'కొలతల మార్పిడి', 'World pantry': 'ప్రపంచ వంట సామాగ్రి', 'Technique glossary': 'పద్ధతుల నిఘంటువు', "Beginner's path": 'కొత్తవారి దారి',
+  'Every ingredient with Telugu & Hindi names, how to choose it and what to swap': 'ప్రతి పదార్థం తెలుగు & హిందీ పేర్లతో, ఎలా ఎంచుకోవాలి, దేనితో మార్చవచ్చు',
+  'Too salty? Too spicy? Split sauce? Rescues for every disaster': 'ఉప్పు ఎక్కువైందా? కారం ఎక్కువైందా? ప్రతి పొరపాటుకు పరిష్కారం',
+  'Missing an ingredient? What to use instead': 'ఏదైనా పదార్థం లేదా? దానికి బదులు ఏం వాడాలి', 'Meat doneness, frying oil and oven temperatures': 'వేయించే నూనె, ఓవెన్ ఉష్ణోగ్రతలు',
+  'What low, medium and high really look and sound like': 'సిమ్, మీడియం, హై మంట ఎలా ఉంటాయి', 'Cups ↔ grams by ingredient, °C ↔ °F, oz ↔ g': 'కప్పులు ↔ గ్రాములు, °C ↔ °F, oz ↔ g',
+  'What to stock to cook each cuisine': 'ఒక్కో వంటకళకు ఏం ఉంచుకోవాలి', 'Recipes in order, each teaching a new skill': 'వరుసగా వంటకాలు, ఒక్కొక్కటి ఒక కొత్త నైపుణ్యం',
+  "Chef's library": 'చెఫ్ గ్రంథాలయం', 'Continue': 'కొనసాగించండి', 'Start': 'మొదలుపెట్టండి', 'Mark lesson done': 'పాఠం పూర్తయింది', 'Lesson': 'పాఠం',
+  'Practice with these dishes': 'ఈ వంటకాలతో సాధన చేయండి', 'Toolkit': 'సాధనాలు', 'Search techniques': 'పద్ధతులు వెతకండి',
+
+  /* ---- planner & shopping ---- */
+  'Your week of food': 'మీ వారపు భోజనం', 'Plan meals across the globe, then turn the whole week into one smart shopping list': 'వారమంతా భోజనం ప్లాన్ చేసి, ఒకే షాపింగ్ జాబితాగా మార్చండి',
+  'Build shopping list from plan': 'ప్లాన్ నుండి షాపింగ్ జాబితా', 'Auto-fill empty dinners': 'ఖాళీ రాత్రి భోజనాలు నింపండి', 'Clear week': 'వారం తీసేయి', 'Today': 'ఈ రోజు', 'Add dish': 'వంటకం చేర్చు',
+  'Mon': 'సోమ', 'Tue': 'మంగళ', 'Wed': 'బుధ', 'Thu': 'గురు', 'Fri': 'శుక్ర', 'Sat': 'శని', 'Sun': 'ఆది',
+  'Monday': 'సోమవారం', 'Tuesday': 'మంగళవారం', 'Wednesday': 'బుధవారం', 'Thursday': 'గురువారం', 'Friday': 'శుక్రవారం', 'Saturday': 'శనివారం', 'Sunday': 'ఆదివారం',
+  'Shop': 'షాపింగ్', 'Shopping list': 'షాపింగ్ జాబితా', 'Grouped by aisle. Quantities from different recipes are merged automatically': 'విభాగాల వారీగా. వేర్వేరు వంటకాల కొలతలు ఆటోమేటిక్‌గా కలుస్తాయి',
+  'Your list is empty': 'మీ జాబితా ఖాళీగా ఉంది', 'Add ingredients from any recipe, your meal plan, or the fridge matcher': 'ఏ వంటకం నుండైనా, ప్లాన్ నుండైనా, ఫ్రిజ్ నుండైనా పదార్థాలు చేర్చండి',
+  'Find a recipe': 'వంటకం వెతకండి', 'Copy as text': 'టెక్స్ట్‌గా కాపీ', 'Share list': 'జాబితా పంచుకోండి', 'Remove checked': 'టిక్ చేసినవి తీసేయి', 'Clear entire list': 'జాబితా మొత్తం తీసేయి',
+  'Units follow your metric / US setting (top right)': 'కొలతలు మీ మెట్రిక్ / US సెట్టింగ్ ప్రకారం (పైన కుడి వైపు)', 'Add an item': 'ఒక వస్తువు చేర్చండి', 'Add item': 'చేర్చు',
+  'Produce': 'కూరగాయలు & పండ్లు', 'Dairy & eggs': 'పాలు & గుడ్లు', 'Spices & seasonings': 'దినుసులు & మసాలాలు', 'Pantry, sauces & cans': 'సామాగ్రి & సాస్‌లు',
+  'Grains, bread & noodles': 'ధాన్యాలు, బ్రెడ్ & నూడుల్స్', 'Meat & seafood': 'మాంసం & సముద్ర ఆహారం', 'Other': 'ఇతరాలు', 'Frozen': 'ఫ్రోజెన్', 'Bakery': 'బేకరీ',
+
+  /* ---- me / settings ---- */
+  'Kitchen Apprentice': 'వంటగది శిష్యుడు', 'Home Cook': 'ఇంటి వంటవారు', 'Culinary passport': 'వంటల పాస్‌పోర్ట్', 'Add recipe': 'వంటకం చేర్చు', 'Add your first recipe': 'మీ మొదటి వంటకం చేర్చండి',
+  'Add a recipe': 'వంటకం చేర్చండి', 'Saved recipes': 'దాచిన వంటకాలు', 'Tap the heart on any dish to save it here': 'ఏ వంటకంపైనైనా హృదయం తాకితే ఇక్కడ దాచబడుతుంది', 'Cooking history': 'వంట చరిత్ర',
+  'to log it with a rating and notes': 'రేటింగ్, నోట్స్‌తో నమోదు చేయండి', 'When you cook a dish, tap': 'వంటకం వండిన తర్వాత, తాకండి', 'Settings & data': 'సెట్టింగ్‌లు & డేటా',
+  'Units': 'కొలతలు', 'Metric (g, ml, °C)': 'మెట్రిక్ (g, ml, °C)', 'US (oz, cups, °F)': 'US (oz, cups, °F)', 'Pure veg mode': 'శుద్ధ శాకాహార మోడ్',
+  'Hide non-veg dishes everywhere': 'మాంసాహార వంటకాలు ఎక్కడా చూపించవద్దు', 'Count eggs as veg': 'గుడ్డును శాకాహారంగా లెక్కించు',
+  'Show egg dishes in veg mode (eggetarian)': 'శాకాహార మోడ్‌లో గుడ్డు వంటకాలు చూపించు', 'Theme': 'థీమ్', 'Auto': 'ఆటో', 'Light': 'లైట్', 'Dark': 'డార్క్', 'Offline copy': 'ఆఫ్‌లైన్ కాపీ',
+  'Opened from the files on this computer: everything already works without internet': 'ఈ కంప్యూటర్‌లోని ఫైల్స్ నుండి తెరిచారు: ఇంటర్నెట్ లేకుండానే అంతా పనిచేస్తుంది',
+  'Backup': 'బ్యాకప్', 'Move your recipes, photos & history between PC and phone': 'మీ వంటకాలు, ఫోటోలు & చరిత్రను PC, ఫోన్ మధ్య మార్చుకోండి', 'Export': 'ఎగుమతి', 'Import': 'దిగుమతి',
+  'Erase all my data': 'నా డేటా మొత్తం తుడిచేయి', 'My recipes': 'నా వంటకాలు', 'Checking': 'చూస్తోంది',
+  'dishes cooked of 1155': 'వండిన వంటకాలు', 'Telugu (తెలుగు)': 'తెలుగు', 'Recipe and menu language': 'వంటకాలు, మెనూల భాష',
+
+  /* ---- add / edit recipe ---- */
+  'Add your own recipe': 'మీ సొంత వంటకం చేర్చండి', 'The basics': 'ప్రాథమిక వివరాలు', 'Dish name *': 'వంటకం పేరు *', 'Local name': 'స్థానిక పేరు', 'State / area': 'రాష్ట్రం / ప్రాంతం',
+  'Prep (min)': 'ముందు పని (ని.)', 'Cook (min)': 'వంట (ని.)', 'Waiting (soak, marinate…)': 'వేచి ఉండటం (నానబెట్టడం…)', 'Icon': 'ఐకాన్', 'Photo (optional)': 'ఫోటో (ఉంటే)', 'Add photo': 'ఫోటో చేర్చు',
+  'Short description': 'చిన్న వివరణ', 'Story / where it comes from': 'కథ / ఎక్కడి నుండి వచ్చింది', 'Ingredients *': 'కావలసిన పదార్థాలు *', 'Group heading': 'విభాగం పేరు',
+  'Equipment (one per line)': 'పాత్రలు (ఒక్కో లైనుకు ఒకటి)', 'Method *': 'తయారీ విధానం *', 'Add a timer (minutes) and it becomes a one-tap kitchen timer in cook mode': 'టైమర్ (నిమిషాలు) ఇస్తే వంట మోడ్‌లో ఒక్క తాకుతో టైమర్ అవుతుంది',
+  'Diet, taste & tags': 'ఆహారం, రుచి & ట్యాగ్‌లు', 'Diet': 'ఆహారం', 'Situations': 'సందర్భాలు', 'Flavor profile (0–5)': 'రుచి వివరం (0–5)', 'Pro notes (optional)': 'నిపుణుల నోట్స్ (ఉంటే)',
+  'Secrets & tips (one per line)': 'రహస్యాలు & చిట్కాలు (ఒక్కో లైనుకు ఒకటి)', 'Common mistakes (one per line)': 'సాధారణ పొరపాట్లు (ఒక్కో లైనుకు ఒకటి)', 'Variations (one per line)': 'రకాలు (ఒక్కో లైనుకు ఒకటి)',
+  'Serve with': 'దీనితో వడ్డించండి', 'Save recipe': 'వంటకం దాచండి', 'Cancel': 'రద్దు', 'Qty': 'కొలత', 'Quantity': 'కొలత', 'Ingredient, e.g. paneer': 'పదార్థం, ఉదా. పనీర్',
+  'Note (optional)': 'నోట్ (ఉంటే)', 'Note': 'నోట్', 'Step title, e.g. Fry the onions': 'దశ పేరు, ఉదా. ఉల్లిపాయలు వేయించండి', 'Step title': 'దశ పేరు', 'What to do, in detail': 'ఏం చేయాలో వివరంగా',
+  'Step instructions': 'దశ వివరాలు', 'Timer (min)': 'టైమర్ (ని.)', 'Timer minutes': 'టైమర్ నిమిషాలు', 'Pro tip (optional)': 'చిట్కా (ఉంటే)', 'Remove step': 'దశ తీసేయి',
+  'Add ingredient': 'పదార్థం చేర్చు', 'Add step': 'దశ చేర్చు', 'Add group': 'విభాగం చేర్చు', 'Edit': 'మార్చు', 'Delete': 'తొలగించు',
+
+  /* ---- search palette & toasts ---- */
+  'Quick picks': 'త్వరిత ఎంపికలు', 'Dishes': 'వంటకాలు', 'Techniques': 'పద్ధతులు', 'Lessons': 'పాఠాలు', 'Pages': 'పేజీలు', 'Add your own recipe ': 'మీ సొంత వంటకం చేర్చండి',
+  'Saved to your kitchen': 'మీ వంటగదిలో దాచబడింది', 'Removed from saved': 'దాచినవాటి నుండి తీసేశారు', 'View': 'చూడండి', 'Undo': 'రద్దు చేయి',
+  'Showing US units (oz, cups, °F)': 'US కొలతలు చూపిస్తోంది (oz, cups, °F)', 'Showing metric units (g, ml, °C)': 'మెట్రిక్ కొలతలు చూపిస్తోంది (g, ml, °C)',
+
+  /* ---- countries ---- */
+  'India': 'భారతదేశం', 'Japan': 'జపాన్', 'China': 'చైనా', 'South Korea': 'దక్షిణ కొరియా', 'Taiwan': 'తైవాన్', 'Hong Kong': 'హాంగ్ కాంగ్', 'Tibet': 'టిబెట్', 'Thailand': 'థాయిలాండ్',
+  'Indonesia': 'ఇండోనేషియా', 'Philippines': 'ఫిలిప్పీన్స్', 'Vietnam': 'వియత్నాం', 'Malaysia': 'మలేషియా', 'Myanmar': 'మయన్మార్', 'Cambodia': 'కంబోడియా', 'Laos': 'లావోస్',
+  'Singapore': 'సింగపూర్', 'Nepal': 'నేపాల్', 'Pakistan': 'పాకిస్తాన్', 'Bangladesh': 'బంగ్లాదేశ్', 'Bhutan': 'భూటాన్', 'Sri Lanka': 'శ్రీలంక', 'Maldives': 'మాల్దీవులు',
+  'Turkey': 'టర్కీ', 'Lebanon': 'లెబనాన్', 'Iran': 'ఇరాన్', 'Afghanistan': 'ఆఫ్ఘనిస్తాన్', 'Palestine': 'పాలస్తీనా', 'Syria': 'సిరియా', 'Iraq': 'ఇరాక్', 'Israel': 'ఇజ్రాయెల్',
+  'Kazakhstan': 'కజకిస్తాన్', 'Kyrgyzstan': 'కిర్గిజ్‌స్తాన్', 'Tajikistan': 'తజికిస్తాన్', 'United Arab Emirates': 'యునైటెడ్ అరబ్ ఎమిరేట్స్', 'Uzbekistan': 'ఉజ్బెకిస్తాన్', 'Yemen': 'యెమెన్',
+  'Saudi Arabia': 'సౌదీ అరేబియా', 'Jordan': 'జోర్డాన్', 'Oman': 'ఒమన్', 'Mongolia': 'మంగోలియా',
+  'Morocco': 'మొరాకో', 'Nigeria': 'నైజీరియా', 'Egypt': 'ఈజిప్ట్', 'South Africa': 'దక్షిణ ఆఫ్రికా', 'Ethiopia': 'ఇథియోపియా', 'Ghana': 'ఘనా', 'Kenya': 'కెన్యా', 'Tunisia': 'ట్యునీషియా',
+  'Senegal': 'సెనెగల్', 'Uganda': 'ఉగాండా', 'Algeria': 'అల్జీరియా', 'Cameroon': 'కామెరూన్', 'Ivory Coast': 'ఐవరీ కోస్ట్', 'Libya': 'లిబియా', 'Madagascar': 'మడగాస్కర్',
+  'Mauritius': 'మారిషస్', 'Mozambique': 'మొజాంబిక్', 'Somalia': 'సోమాలియా', 'Sudan': 'సూడాన్', 'Tanzania': 'టాంజానియా', 'Zimbabwe': 'జింబాబ్వే', 'Eritrea': 'ఎరిట్రియా',
+  'Italy': 'ఇటలీ', 'France': 'ఫ్రాన్స్', 'United Kingdom': 'యునైటెడ్ కింగ్‌డమ్', 'Spain': 'స్పెయిన్', 'Greece': 'గ్రీస్', 'Russia': 'రష్యా', 'Austria': 'ఆస్ట్రియా', 'Georgia': 'జార్జియా',
+  'Germany': 'జర్మనీ', 'Hungary': 'హంగేరీ', 'Netherlands': 'నెదర్లాండ్స్', 'Portugal': 'పోర్చుగల్', 'Switzerland': 'స్విట్జర్లాండ్', 'Ukraine': 'ఉక్రెయిన్', 'Belgium': 'బెల్జియం',
+  'Bulgaria': 'బల్గేరియా', 'Finland': 'ఫిన్లాండ్', 'Ireland': 'ఐర్లాండ్', 'Poland': 'పోలాండ్', 'Cyprus': 'సైప్రస్', 'Norway': 'నార్వే', 'Serbia': 'సెర్బియా', 'Armenia': 'ఆర్మేనియా',
+  'Azerbaijan': 'అజర్‌బైజాన్', 'Bosnia and Herzegovina': 'బోస్నియా & హెర్జెగోవినా', 'Croatia': 'క్రొయేషియా', 'Czech Republic': 'చెక్ రిపబ్లిక్', 'Denmark': 'డెన్మార్క్', 'Iceland': 'ఐస్‌లాండ్',
+  'Lithuania': 'లిథువేనియా', 'Malta': 'మాల్టా', 'Moldova': 'మాల్డోవా', 'Romania': 'రొమేనియా', 'Slovakia': 'స్లోవేకియా', 'Slovenia': 'స్లోవేనియా', 'Sweden': 'స్వీడన్',
+  'United States': 'అమెరికా', 'Canada': 'కెనడా', 'Mexico': 'మెక్సికో', 'Peru': 'పెరూ', 'Brazil': 'బ్రెజిల్', 'Argentina': 'అర్జెంటీనా', 'Colombia': 'కొలంబియా', 'Venezuela': 'వెనిజులా',
+  'Bolivia': 'బొలీవియా', 'Chile': 'చిలీ', 'Paraguay': 'పరాగ్వే', 'Costa Rica': 'కోస్టారికా', 'Ecuador': 'ఈక్వెడార్', 'El Salvador': 'ఎల్ సాల్వడార్', 'Guatemala': 'గ్వాటెమాలా',
+  'Honduras': 'హోండురాస్', 'Jamaica': 'జమైకా', 'Trinidad and Tobago': 'ట్రినిడాడ్ & టొబాగో', 'Cuba': 'క్యూబా', 'Puerto Rico': 'ప్యూర్టో రికో', 'Dominican Republic': 'డొమినికన్ రిపబ్లిక్',
+  'Haiti': 'హైతీ', 'Bahamas': 'బహామాస్', 'Barbados': 'బార్బడోస్', 'Curaçao': 'కురసావ్', 'Uruguay': 'ఉరుగ్వే', 'Nicaragua': 'నికరాగ్వా', 'Panama': 'పనామా',
+  'Australia': 'ఆస్ట్రేలియా', 'New Zealand': 'న్యూజిలాండ్', 'Hawaiʻi (USA)': 'హవాయి (అమెరికా)', 'Fiji': 'ఫిజీ', 'Samoa': 'సమోవా', 'French Polynesia': 'ఫ్రెంచ్ పాలినేషియా',
+
+  /* ---- Indian states and cities ---- */
+  'Andhra Pradesh': 'ఆంధ్రప్రదేశ్', 'Telangana': 'తెలంగాణ', 'Tamil Nadu': 'తమిళనాడు', 'Kerala': 'కేరళ', 'Karnataka': 'కర్ణాటక', 'Maharashtra': 'మహారాష్ట్ర', 'Gujarat': 'గుజరాత్',
+  'Rajasthan': 'రాజస్థాన్', 'Punjab': 'పంజాబ్', 'West Bengal': 'పశ్చిమ బెంగాల్', 'Uttar Pradesh': 'ఉత్తరప్రదేశ్', 'Bihar': 'బిహార్', 'Goa': 'గోవా', 'Kashmir': 'కాశ్మీర్',
+  'Odisha': 'ఒడిశా', 'Assam': 'అస్సాం', 'Madhya Pradesh': 'మధ్యప్రదేశ్', 'Haryana': 'హర్యానా', 'Himachal Pradesh': 'హిమాచల్ ప్రదేశ్', 'Uttarakhand': 'ఉత్తరాఖండ్', 'Jharkhand': 'జార్ఖండ్',
+  'Chhattisgarh': 'ఛత్తీస్‌గఢ్', 'Sikkim': 'సిక్కిం', 'Manipur': 'మణిపూర్', 'Nagaland': 'నాగాలాండ్', 'Meghalaya': 'మేఘాలయ', 'Delhi': 'ఢిల్లీ', 'Hyderabad': 'హైదరాబాద్', 'Chennai': 'చెన్నై',
+  'Kolkata': 'కోల్‌కతా', 'Mumbai': 'ముంబై', 'Lucknow': 'లక్నో', 'Bengaluru': 'బెంగళూరు', 'Udupi': 'ఉడుపి', 'Chettinad': 'చెట్టినాడ్', 'Mangalore': 'మంగళూరు', 'Indore': 'ఇందోర్',
+  'Amritsar': 'అమృత్‌సర్', 'Guntur': 'గుంటూరు', 'Nellore': 'నెల్లూరు', 'Rayalaseema': 'రాయలసీమ', 'Konaseema': 'కోనసీమ', 'Vijayawada': 'విజయవాడ', 'Kutch': 'కచ్', 'Mysuru': 'మైసూరు',
+  'Varanasi': 'వారణాసి', 'Pan-India': 'దేశమంతా', 'North India': 'ఉత్తర భారతం', 'South India': 'దక్షిణ భారతం', 'Coastal Andhra': 'కోస్తా ఆంధ్ర',
+
+  /* ---- more labels ---- */
+  'Main': 'ప్రధాన మెనూ', 'Main mobile': 'ప్రధాన మెనూ', 'Search recipes': 'వంటకాలు వెతకండి', 'Street food': 'వీధి వంటలు', 'Ingredient': 'పదార్థం', 'Unit': 'కొలమానం',
+  'Fast, no-fuss and still delicious': 'వేగంగా, సులువుగా, అయినా రుచిగా', 'Short shopping list, big flavor': 'చిన్న షాపింగ్ జాబితా, గొప్ప రుచి', 'Weeknight dinner': 'పని రోజు రాత్రి భోజనం',
+  'Reliable, under an hour': 'గంటలోపు, ఖచ్చితంగా బాగుంటుంది', 'Need comfort': 'హాయి కావాలి', 'Warm, hearty, soul-hugging': 'వెచ్చగా, కడుపు నిండా, మనసుకు హాయిగా',
+  'Romantic and a little special': 'కాస్త ప్రత్యేకంగా', 'Feeding a crowd': 'ఎక్కువ మందికి వంట', 'Scales up, crowd-pleasing': 'ఎక్కువ మందికి సులువుగా, అందరికీ నచ్చేది',
+  'Cuisine style': 'వంట శైలి', 'Make ahead': 'ముందుగా చేసి ఉంచండి', 'Skill level': 'నైపుణ్య స్థాయి', 'My own recipes': 'నా సొంత వంటకాలు',
+  'world dishes': 'ప్రపంచ వంటకాలు', 'techniques explained': 'వివరించిన పద్ధతులు', 'cooking lessons': 'వంట పాఠాలు', 'All filters': 'అన్ని ఫిల్టర్లు',
+  'Highway-dhaba flavor: ghee, smoke, butter': 'హైవే ధాబా రుచి: నెయ్యి, పొగ, వెన్న', 'Pastas, gratins, soups and grills': 'పాస్తాలు, గ్రాటిన్‌లు, సూప్‌లు, గ్రిల్స్',
+  'Dosa, idli, sambar and more': 'దోసె, ఇడ్లీ, సాంబార్ ఇంకా ఎన్నో', 'Manchurian, chilli paneer, Hakka': 'మంచూరియా, చిల్లీ పనీర్, హక్కా',
+  'Pastas, gratins, creamy soups and grills, the café-menu favorites': 'పాస్తాలు, గ్రాటిన్‌లు, క్రీమీ సూప్‌లు, గ్రిల్స్: కేఫ్ మెనూ ఇష్టాలు',
+  'Short shopping list, big flavor. Salt, pepper, oil and water don’t count': 'చిన్న షాపింగ్ జాబితా, గొప్ప రుచి. ఉప్పు, మిరియాలు, నూనె, నీళ్ళు లెక్కలోకి రావు',
+  'Cook any dish and tap': 'ఏదైనా వంటకం వండి, తాకండి', 'Dish Dictionary · works offline · your data stays on this device': 'డిష్ డిక్షనరీ · ఇంటర్నెట్ లేకుండా పనిచేస్తుంది · మీ డేటా ఈ పరికరంలోనే ఉంటుంది',
+  'of': 'లో', 'e.g. pork, peanut, coriander': 'ఉదా. వేరుశనగ, కొత్తిమీర', 'Why dhaba food tastes so good, and how to get that flavor at home': 'ధాబా భోజనం ఎందుకు అంత రుచి, ఆ రుచి ఇంట్లో ఎలా తేవాలి',
+  'Reset to default essentials': 'మొదటి నిత్యావసరాలకు రీసెట్', 'Quick add': 'త్వరగా చేర్చండి', 'Clear everything': 'అన్నీ తీసేయి', 'Your basket is empty': 'మీ బుట్ట ఖాళీగా ఉంది',
+  'Add at least one ingredient, like': 'కనీసం ఒక పదార్థం చేర్చండి, ఉదాహరణకు', 'or': 'లేదా', 'Type an ingredient': 'పదార్థం టైప్ చేయండి', 'Add an essential, e.g. soy sauce': 'నిత్యావసరం చేర్చండి, ఉదా. సోయా సాస్',
+  'Add an essential': 'నిత్యావసరం చేర్చండి', 'Technique': 'పద్ధతి', 'How to do it': 'ఎలా చేయాలి',
+  'Pick a day and meal. Tapping a filled slot replaces it': 'రోజు, భోజనం ఎంచుకోండి. నిండిన చోట తాకితే మారుతుంది', 'This earns you a passport stamp for': 'దీనితో మీకు పాస్‌పోర్ట్ ముద్ర వస్తుంది:',
+  'How did it turn out': 'ఎలా వచ్చింది', 'Notes for next time (what you changed, what to fix)': 'తర్వాతి సారి కోసం నోట్స్ (ఏం మార్చారు, ఏం సరిచేయాలి)', 'Save to my kitchen': 'నా వంటగదిలో దాచండి',
+  'Cooked': 'వండాను', 'Rating': 'రేటింగ్', 'Short, practical lessons that teach the': '“ఎందుకు” అనేది నేర్పించే చిన్న, ఉపయోగకరమైన పాఠాలు', 'why': '(ఎందుకు)',
+  'That page fell off the plate': 'ఆ పేజీ ప్లేట్ నుండి జారిపోయింది', "We couldn't find what you were looking for": 'మీరు వెతికింది దొరకలేదు', 'Go home': 'హోమ్‌కి వెళ్ళండి',
+  'Tip: open any recipe and tap 📅 Plan, or use the + buttons above': 'చిట్కా: ఏ వంటకమైనా తెరిచి 📅 ప్లాన్ తాకండి, లేదా పైన + బటన్లు వాడండి',
+  'e.g. Mom’s Rajma': 'ఉదా. అమ్మ చేసే పప్పు', 'e.g. Punjab': 'ఉదా. ఆంధ్రప్రదేశ్', 'One line that makes people hungry': 'ఆకలి పుట్టించే ఒక్క వాక్యం', 'Grandma’s Sunday special from Amritsar': 'అమ్మమ్మ ఆదివారం స్పెషల్',
+  'Save a family recipe or your own creation': 'ఇంటి వంటకం లేదా మీ సొంత సృష్టి దాచండి', 'Try something new': 'ఏదైనా కొత్తది ప్రయత్నించండి', 'navigate': 'కదలండి', 'open': 'తెరవండి', 'close': 'మూసివేయి',
+  'Search dishes, countries, techniques, lessons': 'వంటకాలు, దేశాలు, పద్ధతులు, పాఠాలు వెతకండి', 'Heavy pan': 'మందపాటి బాణలి', 'Blender': 'మిక్సీ',
+  'Your culinary passport is empty ✈️': 'మీ వంటల పాస్‌పోర్ట్ ఖాళీగా ఉంది ✈️', 'Dish': 'డిష్', 'Dictionary': 'డిక్షనరీ', 'Mise en place': 'మీజాన్‌ప్లాస్ (ముందు ఏర్పాటు)',
+
+  /* ---- lesson titles ---- */
+  'Knife skills 101': 'కత్తి నైపుణ్యాలు 101', 'Mise en place & reading a recipe': 'ముందు ఏర్పాటు & వంటకం చదవడం', 'Mastering heat': 'మంటపై పట్టు', 'Seasoning & balancing flavor': 'ఉప్పు, రుచుల సమతుల్యం',
+  'Flavor foundations of the world': 'ప్రపంచ రుచుల పునాదులు', 'Working with spices': 'మసాలా దినుసులతో పని', 'Perfect rice, pasta & grains': 'సరైన అన్నం, పాస్తా & ధాన్యాలు', 'Eggs every way': 'గుడ్లు అన్ని రకాలుగా',
+  'Meat, fish & doneness': 'మాంసం, చేప & ఉడకడం', 'Sauces & emulsions': 'సాస్‌లు & ఎమల్షన్లు', 'Baking basics': 'బేకింగ్ ప్రాథమికాలు', 'Plating like a professional': 'నిపుణుడిలా వడ్డించడం',
+  'Dhaba secrets: Indian cooking like the highway kitchens': 'ధాబా రహస్యాలు: హైవే వంటశాలల్లా భారతీయ వంట',
+
+  /* ---- technique names ---- */
+  'Dice': 'చిన్న ముక్కలు (డైస్)', 'Mince': 'సన్నగా తరగడం', 'Julienne': 'పొడవాటి సన్న ముక్కలు', 'Chiffonade': 'ఆకులు సన్నగా తరగడం', 'Slicing thin': 'పలుచగా కోయడం', 'Smash / crush': 'దంచడం / నలపడం',
+  'Zest': 'తొక్క తురుము (జెస్ట్)', 'Pound (mortar & pestle)': 'రోట్లో దంచడం', 'Sear': 'అధిక మంటపై ఎర్రగా వేయించడం', 'Sauté': 'కొద్ది నూనెలో వేయించడం', 'Sweat': 'మెత్తబడేలా మగ్గించడం',
+  'Caramelize onions': 'ఉల్లిపాయలు గోధుమ రంగుకు వేయించడం', 'Simmer': 'సన్న మంటపై ఉడికించడం', 'Boil': 'మరిగించడం', 'Blanch & shock': 'మరిగే నీటిలో ముంచి చల్లని నీటిలో వేయడం', 'Braise': 'మూత పెట్టి నెమ్మదిగా ఉడికించడం',
+  'Deglaze': 'అడుగు అంటినది కరిగించడం', 'Reduce': 'చిక్కబడేలా మరిగించడం', 'Emulsify': 'కలిసిపోయేలా గిలకొట్టడం', 'Tadka (tempering)': 'తాలింపు (పోపు)', 'Bloom spices': 'దినుసులు నూనెలో వేయించడం',
+  'Dry-toast': 'నూనె లేకుండా వేయించడం', 'Marinate': 'నానబెట్టడం (మారినేట్)', 'Velveting': 'వెల్వెటింగ్', 'Shallow-fry': 'కొద్ది నూనెలో వేయించడం', 'Roux': 'రూ (వెన్న-పిండి బేస్)', 'Fold': 'మెల్లగా కలపడం',
+  'Knead': 'పిండి పిసకడం', 'Proof / prove': 'పిండి పొంగనివ్వడం', 'Rest meat': 'మాంసం విశ్రాంతి', 'Al dente': 'అల్ డెంటే (కొంచెం గట్టిగా)', 'Render fat': 'కొవ్వు కరిగించడం', 'Season to taste': 'రుచికి తగినట్లు ఉప్పు',
+  'Temper': 'నెమ్మదిగా కలపడం (టెంపర్)', 'Poach': 'నెమ్మదిగా మరిగే నీటిలో ఉడికించడం', 'Roast': 'కాల్చడం (రోస్ట్)', 'Char / grill': 'నిప్పుపై కాల్చడం', 'Whisk': 'గిలకొట్టడం', 'Cream butter & sugar': 'వెన్న-చక్కెర గిలకొట్టడం',
+  'Baste': 'కొవ్వు పోస్తూ వండడం', 'Wash rice': 'బియ్యం కడగడం', 'Mount with butter': 'చివర్లో వెన్న కలపడం', 'Dredge': 'పిండిలో దొర్లించడం', 'Breading (pané)': 'బ్రెడ్ పొడి అద్దడం', 'Skim': 'పైన తెట్టు తీయడం',
+  'Wilt': 'ఆకులు వాడేలా మగ్గించడం', 'Soak & cook dried legumes': 'పప్పులు నానబెట్టి ఉడికించడం', 'Pleat & seal dumplings': 'డంప్లింగ్‌లు మడిచి మూయడం', 'Bhuna (frying the masala)': 'భునా (మసాలా వేయించడం)',
+  'Dum (sealed steam cooking)': 'దమ్ (మూసి ఆవిరిపై వంట)', 'Dhungar (charcoal smoking)': 'ధుంగార్ (బొగ్గు పొగ)', 'Ferment a batter': 'పిండి పులియబెట్టడం', 'Roll rotis & parathas': 'రొట్టెలు, పరాటాలు వత్తడం',
+};
+
+// Labels that carry numbers or names. [pattern on the English text, Telugu replacement]
+DD.TE_PAT = [
+  [/^([\d½¼¾⅓⅔⅛.,/–-]+ ?)(tsp|tbsp|cup|cups|pinch|piece|pieces|leaves|cloves|handful|sprigs?)$/, (m, n, u) => n + DD.TE[u]],
+  [/^(\d+)% of a day$/, 'రోజువారీలో $1%'], [/^(\d+) ingredients or less$/, '$1 లేదా తక్కువ పదార్థాలు'], [/^High fibre \((\d+) g\+\)$/, 'ఎక్కువ పీచు ($1 గ్రా+)'],
+  [/^I have (\d+) minutes$/, 'నా దగ్గర $1 నిమిషాలు ఉన్నాయి'], [/^(\d+) stars?$/, '$1 నక్షత్రాలు'], [/^Practice it in (\d+) dishes$/, '$1 వంటకాల్లో సాధన చేయండి'],
+  [/^(\d+)\/(\d+) done$/, '$1/$2 పూర్తి'], [/^Add (.+) to your week$/, '$1 ని మీ వారంలో చేర్చండి'], [/^You cooked (.+)$/, 'మీరు $1 వండారు'],
+  [/^(\d+) countries\. Tap one or more; their dishes appear below$/, '$1 దేశాలు. ఒకటి లేదా ఎక్కువ తాకండి; వాటి వంటకాలు కింద కనిపిస్తాయి'],
+  [/^to collect a stamp from that country\. (\d+) countries to collect$/, 'ఆ దేశపు ముద్ర పొందండి. మొత్తం $1 దేశాలు'],
+  [/^(\d+) Indian dishes, (\d+) of them pure veg, from dhaba classics to South Indian breakfasts$/, '$1 భారతీయ వంటకాలు, అందులో $2 శుద్ధ శాకాహారం: ధాబా వంటల నుండి దక్షిణాది టిఫిన్ల వరకు'],
+  [/^(\d+) country$/, '$1 దేశం'], [/^screen stays awake$/, 'స్క్రీన్ ఆఫ్ అవ్వదు'],
+  [/^(\d+) min$/, '$1 ని.'], [/^(\d+) h$/, '$1 గం.'], [/^(\d+) h (\d+) min$/, '$1 గం. $2 ని.'], [/^h (\d+) min$/, 'గం. $1 ని.'], [/^h$/, 'గం.'], [/^min$/, 'ని.'],
+  [/^(\d+) days?$/, '$1 రోజులు'], [/^days?$/, 'రోజులు'], [/^(\d+) (dishes|recipes)$/, '$1 వంటకాలు'], [/^(\d+) dish$/, '$1 వంటకం'],
+  [/^Used in (\d+) dish(es)?$/, '$1 వంటకాల్లో వాడతారు'], [/^Show (\d+) dishes$/, '$1 వంటకాలు చూపించు'], [/^All (\d+) countries$/, 'అన్ని $1 దేశాలు'],
+  [/^All (\d+)$/, 'అన్నీ $1'], [/^All (\d+) techniques with step-by-step how-tos$/, 'అన్ని $1 పద్ధతులు, దశలవారీగా'],
+  [/^See all (\d+) recipes in this family$/, 'ఈ కుటుంబంలోని $1 వంటకాలూ చూడండి'], [/^Mark step (\d+) done$/, 'దశ $1 పూర్తయింది'], [/^Go to step (\d+)$/, 'దశ $1 కి వెళ్ళండి'],
+  [/^Step (\d+)$/, 'దశ $1'], [/^Step (\d+) of (\d+)$/, 'దశ $1 / $2'], [/^Lesson (\d+)$/, 'పాఠం $1'], [/^Heat (\d)\/5$/, 'కారం $1/5'],
+  [/^Protein (\d+)%$/, 'ప్రోటీన్ $1%'], [/^Carbs (\d+)%$/, 'కార్బ్స్ $1%'], [/^Fat (\d+)%$/, 'కొవ్వు $1%'], [/^(\d+) servings?$/, '$1 మందికి'],
+  [/^kcal per serving$/, 'kcal ఒక్కొక్కరికి'], [/^(\d+)% of a 2,000 kcal day$/, 'రోజుకి 2,000 kcal లో $1%'], [/^(\d+) countries$/, '$1 దేశాలు'],
+  [/^Start: (.+)$/, 'మొదలుపెట్టండి: $1'], [/^Continue: (.+)$/, 'కొనసాగించండి: $1'], [/^Tap to learn: (.+)$/, 'నేర్చుకోండి: $1'],
+  [/^Units: (metric|US)\. Click to switch$/, 'కొలతలు: $1. మార్చడానికి నొక్కండి'], [/^dishes cooked of (\d+)$/, '$1 లో వండిన వంటకాలు'], [/^passport stamps of (\d+)$/, '$1 లో పాస్‌పోర్ట్ ముద్రలు'],
+  [/^techniques practiced of (\d+)$/, '$1 లో సాధన చేసిన పద్ధతులు'], [/^regions explored of (\d+)$/, '$1 లో చూసిన ప్రాంతాలు'], [/^lessons completed of (\d+)$/, '$1 లో పూర్తయిన పాఠాలు'],
+  [/^(\d+) pure veg Indian dishes$/, '$1 శుద్ధ శాకాహార భారతీయ వంటకాలు'], [/^g\+ protein a serving$/, 'గ్రా+ ప్రోటీన్ ఒక్కొక్కరికి'], [/^g or more protein a serving, with no meat or eggs$/, 'గ్రా లేదా ఎక్కువ ప్రోటీన్, మాంసం గుడ్లు లేకుండా'],
+  [/^(\d+) ingredients$/, '$1 పదార్థాలు'], [/^(\d+) min read$/, '$1 ని. చదవడం'],
+];

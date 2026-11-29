@@ -396,7 +396,7 @@
   function ingName(name) {
     const x = DD.ingFind && DD.ingFind(name);
     if (!x) return esc(name);
-    return `<button type="button" class="ing-link" data-act="ing" data-k="${x.key}" title="What is this?">${esc(name)}</button>${S.prefs.lang === 'te' ? ` <span class="ing-te" lang="te">${esc(x.te)}</span>` : ''}`;
+    return `<button type="button" class="ing-link" data-act="ing" data-k="${x.key}" title="What is this?">${esc(name)}</button>${S.prefs.lang === 'te' ? `<span class="ing-te" lang="te">${esc(x.te)}</span>` : ''}`;
   }
   V.ingName = ingName;
 
@@ -962,6 +962,7 @@
         <div class="kv"><span>Units</span><div class="seg"><button data-act="set-units" data-v="metric" class="${S.prefs.units === 'metric' ? 'on' : ''}">Metric (g, ml, °C)</button><button data-act="set-units" data-v="us" class="${S.prefs.units === 'us' ? 'on' : ''}">US (oz, cups, °F)</button></div></div>
         <div class="kv"><span>${DD.vmark({ vclass: 'veg' })} Pure veg mode<br><small class="muted">Hide non-veg dishes everywhere</small></span><label class="switch"><input type="checkbox" data-pref="veg" ${S.prefs.veg ? 'checked' : ''}></label></div>
         <div class="kv"><span>${DD.vmark({ vclass: 'egg' })} Count eggs as veg<br><small class="muted">Show egg dishes in veg mode (eggetarian)</small></span><label class="switch"><input type="checkbox" data-pref="eggVeg" ${S.prefs.eggVeg ? 'checked' : ''}></label></div>
+        <div class="kv"><span>🗣️ Language<br><small class="muted">Recipe and menu language</small></span><div class="seg notr"><button data-act="set-lang" data-v="en" class="${S.prefs.lang !== 'te' ? 'on' : ''}">English</button><button data-act="set-lang" data-v="te" class="${S.prefs.lang === 'te' ? 'on' : ''}" lang="te">తెలుగు</button></div></div>
         <div class="kv"><span>Theme</span><div class="seg">${['auto', 'light', 'dark'].map((t) => `<button data-act="set-theme" data-v="${t}" class="${S.prefs.theme === t ? 'on' : ''}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>
         <div class="kv"><span>📱 Offline copy<br><small class="muted" data-offline>Checking…</small></span></div>
         <div class="kv"><span>Backup<br><small class="muted">Move your recipes, photos & history between PC and phone</small></span><div class="btn-row"><button class="btn sm" data-do="export">⬇️ Export</button><label class="btn sm">⬆️ Import<input type="file" accept="application/json,.json" data-do="import" hidden></label></div></div>

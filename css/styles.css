@@ -1046,3 +1046,14 @@ body { padding-left: var(--safe-l); padding-right: var(--safe-r); }
 @media (max-width: 880px) { .ing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ing-link { padding: 6px 0; margin: -6px 0; }
 .ing-link-demo { white-space: nowrap; cursor: default; }
+
+/* ---------- Language button (shown on phones too) and Telugu text ---------- */
+.top-actions .icon-btn.lang-btn { display: grid; font-size: 1.05rem; color: var(--accent); }
+@media (max-width: 520px) { .top-actions .icon-btn.lang-btn { width: 36px; height: 36px; } }
+.lang-te body { word-break: normal; overflow-wrap: anywhere; }
+.lang-te .nav a { font-size: .85rem; }
+.top-actions .icon-btn.lang-btn { white-space: nowrap; letter-spacing: -.02em; }
+.lang-te .top-actions .icon-btn.lang-btn { font-size: .78rem; }
+.lang-te .ing .q { white-space: normal; max-width: 96px; line-height: 1.25; }
+.ing .n .ing-te { display: block; margin-top: 4px; font-size: .85rem; line-height: 1.3; }
+.ing-link { padding: 4px 0; margin: -4px 0; }
