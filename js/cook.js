@@ -104,7 +104,7 @@
     if (!d) return V.notFound();
     const serv = S.servings[d.id] || d.serves;
     const scale = serv / d.serves;
-    const steps = [{ k: 'mise' }, ...d.steps.map((s) => ({ k: 'step', s })), { k: 'done' }];
+    const steps = [{ k: 'mise' }, ...DD.stepsFor(d).map((s) => ({ k: 'step', s })), { k: 'done' }];
     let idx = 0, speaking = Store.get('cookSpeak', false), fontScale = Store.get('cookScale', 1), wake = null;
     const seen = new Set([0]);
     let cleanup = [];
@@ -146,6 +146,7 @@
       else text = `Step ${idx}. ${st.s[0]}. ${plain(st.s[1])}` + (st.s[3] ? ` Pro tip: ${plain(st.s[3])}` : '');
       const u = new SpeechSynthesisUtterance(text);
       u.rate = 0.98;
+      if (st.k === 'step' && S.prefs.lang === 'te' && d.te) u.lang = 'te-IN';
       speechSynthesis.speak(u);
     }
 

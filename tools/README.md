@@ -26,3 +26,8 @@ Helper scripts used to add dishes, check them and fetch photos. Run them with No
 - Labels live in `js/data/te.js` (`DD.TE` exact labels, `DD.TE_PAT` labels with numbers). `js/i18n.js` swaps them in as screens render; unknown text stays English.
 - `node uitext.js ROOT OUT BROWSER te` lists every string still in English on each screen (`out/uitext-missing.json`); run without `te` to dump all interface text.
 - `DD_LANG=te node mobile-audit.js ...` runs the phone audit and screenshots in Telugu.
+
+## Detailed steps + Telugu recipe text
+- Files `js/data/detail-N.js` (loaded right after core.js) call `DD.detail(id, { steps, te: { name, desc, steps } })`. English `steps` replace the dish's steps; Telugu steps must line up one-to-one (`[title, text, tip]`), timers come from the English.
+- `node tools/detailcheck.js` checks every detail file and prints coverage (Indian dishes done / total).
+- `tools/dumpdish.js id id ...` (scratch) prints a dish's current ingredients and steps to write from.

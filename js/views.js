@@ -30,7 +30,7 @@
       <div class="card-body">
         <div class="card-kicker">${DD.vmark(d)}${esc(d.area || d.country)} · ${esc((L.course[d.course] || '').split(' ')[0])}</div>
         <h3><a href="#/dish/${d.id}">${esc(d.name)}</a></h3>
-        <p class="card-desc">${esc(d.desc)}</p>
+        <p class="card-desc">${esc(DD.teName(d) && d.te.desc ? d.te.desc : d.desc)}</p>
         <div class="card-meta"><span>⏱ ${fmtMin(d.total)}</span>${levelDots(d.level)}${d.spice ? `<span title="Heat ${d.spice}/5">${heat(Math.ceil(d.spice / 2))}</span>` : ''}<span title="Calories per serving">🔥 ${Math.round(DD.nutrition(d).per.kcal)} kcal</span></div>
       </div>
     </article>`;
@@ -489,9 +489,9 @@
         </figure>
         <div class="dish-title">
           <div class="card-kicker">${DD.vmark(d)}${esc(L.course[d.course])} · ${d.area ? esc(d.area) + ', ' : ''}${esc(d.country)}${d.styles.length ? ' · ' + d.styles.map((s) => esc((L.styles[s] || s).replace(/^\S+ /, ''))).join(', ') : ''}</div>
-          <h1>${esc(d.name)}</h1>
-          ${d.local && d.local.toLowerCase() !== d.name.toLowerCase() ? `<p class="local">${esc(d.local)}</p>` : ''}
-          <p class="lead">${esc(d.desc)}</p>
+          <h1>${esc(DD.teName(d) || d.name)}</h1>
+          ${DD.teName(d) ? `<p class="local">${esc(d.name)}</p>` : d.local && d.local.toLowerCase() !== d.name.toLowerCase() ? `<p class="local">${esc(d.local)}</p>` : ''}
+          <p class="lead">${esc(DD.teName(d) && d.te.desc ? d.te.desc : d.desc)}</p>
           <div class="meta-grid">
             <div class="meta"><small>Prep</small><b>${fmtMin(d.prep)}</b></div>
             <div class="meta"><small>Cook</small><b>${fmtMin(d.cook)}</b></div>
@@ -542,7 +542,8 @@
           ${d.techs.length ? `<div class="callout info"><b>Skills you'll practice</b>${d.techs.filter((t) => DD.tech[t]).map((t) => `<button class="tech" data-act="tech" data-id="${t}">${DD.tech[t].icon} ${esc(DD.tech[t].name)}</button>`).join(' ')}</div>` : ''}
 
           <div class="section-title"><h2>Method</h2><span class="line"></span><span class="small muted">Tap a number to mark a step done</span></div>
-          <ol class="steps">${d.steps.map(([t, txt, tm, tip], i) => `
+          ${S.prefs.lang === 'te' && !d.te ? '<p class="callout small te-soon">ఈ వంటకం తెలుగు అనువాదం త్వరలో వస్తుంది. ప్రస్తుతానికి ఇంగ్లీష్‌లో చూపిస్తున్నాం.</p>' : ''}
+          <ol class="steps">${DD.stepsFor(d).map(([t, txt, tm, tip], i) => `
             <li class="step" id="step-${i + 1}">
               <button class="step-n" data-do="step" aria-label="Mark step ${i + 1} done"><span>${i + 1}</span></button>
               <div><h4>${esc(t)}</h4><p>${rich(txt)}</p>

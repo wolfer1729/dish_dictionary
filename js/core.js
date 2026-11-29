@@ -92,6 +92,8 @@
   // House rule: no beef or veal dishes in this cookbook.
   const COW = /\b(beef|veal|oxtail|brisket|ribeye|sirloin)\b/i;
   DD.add = function (d) {
+    const det = DD.DETAIL && DD.DETAIL[d.id];
+    if (det) { if (det.steps) d.steps = det.steps; if (det.te) d.te = det.te; }
     if (d.ing.some((i) => Array.isArray(i) && COW.test(i[2]))) { console.warn('Skipped (contains beef/veal):', d.id); return; }
     const r = DD.REGIONS[d.region] || { hue: 20 };
     d.hue = (r.hue + (hash(d.id) % 36) - 18 + 360) % 360;
@@ -146,6 +148,12 @@
   DD.pool = () => (S.prefs.veg ? DD.dishes.filter(DD.vegOk) : DD.dishes);
   DD.vmark = (d) => `<span class="vmark ${d.vclass}" title="${d.vclass === 'veg' ? 'Vegetarian' : d.vclass === 'egg' ? 'Contains egg' : 'Non-vegetarian'}" aria-label="${d.vclass === 'veg' ? 'Vegetarian' : d.vclass === 'egg' ? 'Contains egg' : 'Non-vegetarian'}"></span>`;
 
+  /** Steps in the current language: Telugu titles, text and tips with the English timers. */
+  DD.stepsFor = function (d) {
+    const t = S.prefs.lang === 'te' && d.te && d.te.steps && d.te.steps.length === d.steps.length ? d.te.steps : null;
+    return t ? d.steps.map((s, i) => [t[i][0], t[i][1], s[2], s[3] ? t[i][2] || s[3] : t[i][2]]) : d.steps;
+  };
+  DD.teName = (d) => (S.prefs.lang === 'te' && d.te && d.te.name ? d.te.name : '');
   DD.addTech = function (t) { DD.tech[t.id] = t; DD.techList.push(t); };
 
   /* ---------------- helpers ---------------- */

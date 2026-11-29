@@ -248,10 +248,16 @@ DD.TE = {
   'Tap an underlined ingredient to see what it is': 'గీత ఉన్న పదార్థం తాకితే అది ఏమిటో తెలుస్తుంది', 'Fix my dish ': 'నా వంటకం సరిచేయండి',
   'Mother sauces, gravy bases, masalas, tadkas, chutneys, pickles, doughs, toppings & ratios': 'మూల సాస్‌లు, గ్రేవీలు, మసాలాలు, పోపులు, పచ్చళ్ళు, ఊరగాయలు, పిండ్లు, టాపింగ్‌లు & కొలతలు',
   'Plating like a professional ': 'నిపుణుడిలా వడ్డించడం',
+  /* ---- recipe page & cook mode extras ---- */
+  'Pro tip': 'చిట్కా', 'Rest / wait': 'నానబెట్టడం / వేచి ఉండటం', 'Plan ahead': 'ముందే ప్లాన్ చేయండి', 'Next step': 'తర్వాతి దశ', 'Exit': 'బయటకు',
+  'Back to recipe': 'వంటకానికి వెనక్కి', 'Log it again': 'మళ్ళీ నమోదు చేయండి', 'Rate it & get your stamp': 'రేటింగ్ ఇచ్చి ముద్ర పొందండి', 'Storage': 'నిల్వ',
+  'Gather and prepare everything': 'అన్నీ సేకరించి సిద్ధం చేసుకోండి', 'Read aloud': 'బిగ్గరగా చదవండి',
 };
 
 // Labels that carry numbers or names. [pattern on the English text, Telugu replacement]
 DD.TE_PAT = [
+  [/^Start (.+) timer$/, (m, t) => t.replace(/(d+) h/, '$1 గం.').replace(/(d+) min/, '$1 ని.') + ' టైమర్ పెట్టండి'],
+  [/^Step (d+) of (d+)$/, 'దశ $1 / $2'],
   [/^The building blocks that turn a home cook into a great cook. (d+) sauces, gravies, masalas, tadkas, chutneys, pickles, stocks, doughs, toppings, sides and the numbers chefs remember, each explained step by step$/, 'ఇంటి వంటవారిని గొప్ప చెఫ్‌గా మార్చే పునాదులు: $1 సాస్‌లు, గ్రేవీలు, మసాలాలు, పోపులు, పచ్చళ్ళు, ఊరగాయలు, స్టాక్‌లు, పిండ్లు, టాపింగ్‌లు, సైడ్‌లు & చెఫ్‌లు గుర్తుంచుకునే కొలతలు, ప్రతిదీ దశలవారీగా'],
   [/^([\d½¼¾⅓⅔⅛.,/–-]+ ?)(tsp|tbsp|cup|cups|pinch|piece|pieces|leaves|cloves|handful|sprigs?)$/, (m, n, u) => n + DD.TE[u]],
   [/^(\d+)% of a day$/, 'రోజువారీలో $1%'], [/^(\d+) ingredients or less$/, '$1 లేదా తక్కువ పదార్థాలు'], [/^High fibre \((\d+) g\+\)$/, 'ఎక్కువ పీచు ($1 గ్రా+)'],

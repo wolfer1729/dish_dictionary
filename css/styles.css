@@ -1090,3 +1090,5 @@ body { padding-left: var(--safe-l); padding-right: var(--safe-r); }
   .chef-table th, .chef-table td { padding: 10px 6px; }
   .chef-table td b { white-space: normal; }
 }
+
+.te-soon { margin: 0 0 12px; }
