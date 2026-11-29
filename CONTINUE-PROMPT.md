@@ -42,7 +42,7 @@ Stop at about 1,250 dishes and ask me whether to go on. On 2026-11-29 the app ha
 
 **Second track: detailed steps + Telugu recipe text (the user asked for this on 2026-11-29)**
 Already done: tappable ingredients with an ingredient guide (`js/data/ingredients-*.js`, `#/ingredients`), a Telugu switch for menus and labels (`js/data/te.js`, `js/i18n.js`, the అ/EN button), and the Chef's library (`js/data/chef-*.js`, `#/chef`, 95 preparations).
-Progress: `node tools/detailcheck.js` prints how many dishes are done (44 of 512 Indian dishes on 2026-11-29, batches detail-1 to detail-3). Dishes whose English steps are already detailed can get Telugu only (no `steps` field). Register each new file with `node tools/add-detail.js N`.
+Progress: `node tools/detailcheck.js` prints how many dishes are done (58 of 512 Indian dishes on 2026-11-29, batches detail-1 to detail-4). Dishes whose English steps are already detailed can get Telugu only (no `steps` field). Register each new file with `node tools/add-detail.js N`.
 Still to do, batch by batch, Indian dishes first:
 - Rewrite each dish's steps in more detail: what to look, smell and listen for, exact heat, how to tell it is done, and what to do if it goes wrong.
 - Add Telugu text for the same dishes (dish name, short description and steps), and show it when the language is Telugu. Unknown text must stay English.
