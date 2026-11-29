@@ -17,7 +17,7 @@ Helper scripts used to add dishes, check them and fetch photos. Run them with No
 | `mobile-audit.js ROOT OUT CHROME 360 0` | Phone layout check (overflow, zoom, clipped text). `mobile-audit-safe.js` does the same with a simulated status bar. |
 | `mkdishaudit.js ROOT tools` | Builds `audit-dishes5.js`, which opens every new dish page on a phone screen. Edit its file list first. |
 | `swtest.js ROOT OUT CHROME` | Tests the phone copy: first save, update to a new version, then offline reopen with photos. |
-| `photos3.js ROOT id,id,…` | Finds free Wikimedia Commons photos for the given dishes. Needs a `contact.txt` with a contact email next to it (git-ignored); delete it afterwards. Search terms are set with `Object.assign(QUERY, …)` lines. Skips files listed in `rejected.json`. |
+| `photos3.js ROOT id,id,…` | Finds free Wikimedia Commons photos for the given dishes. Identifies itself to Wikimedia with the public project page (no personal email). Search terms are set with `Object.assign(QUERY, …)` lines. Skips files listed in `rejected.json`. |
 | `sheet2.js ROOT OUT CHROME id,id,… tag` | Makes contact-sheet images of downloaded photos for checking by eye. |
 | `b5fix2.js` | Template: set `bad` to dish ids whose photos are wrong, run it to delete them and add them to `rejected.json`. |
 | `apply-batch11.js` | Example of registering a new data file (index.html, sw.js cache version, validator, regional families). |

@@ -27,7 +27,6 @@ Continue growing Dish Dictionary with new batches of dishes, the same way as bef
 4. Run `node tools/nutcheck.js . tools/out`. Add rows to `js/nutrition.js` for unmatched ingredients, and an `e:` per-piece weight for anything counted by number.
 5. Run the browser tests (`e2e*.js`), `offline.js`, `mobile-audit.js` (360 and 412) and the dish-page audit. Update the README counts. Commit.
 6. Photos:
-   - Write `tools/contact.txt` with my email in a separate step, and delete it right after.
    - Run `photos3.js` with only the new ids.
    - Check every photo on the contact sheets (`sheet2.js`). Reject anything that isn't the dish: people, places, buildings, ingredients only, brand labels, any meat or fish, and egg on egg-free dishes.
    - Remove rejects with the `b5fix2.js` template.
@@ -39,4 +38,4 @@ Continue growing Dish Dictionary with new batches of dishes, the same way as bef
 2. Quick weeknight vegetarian dinners from any cuisine.
 3. Countries that still have only 1–2 dishes.
 
-Stop at about 1,200 dishes and ask me whether to go on. On 2026-11-23 the app had 1,056 dishes from 123 countries.
+Stop at about 1,250 dishes and ask me whether to go on. On 2026-11-29 the app had 1,155 dishes from 123 countries (pizzas, burgers, sandwiches, soups and a Countries page added).
