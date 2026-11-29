@@ -256,9 +256,9 @@ DD.TE = {
 
 // Labels that carry numbers or names. [pattern on the English text, Telugu replacement]
 DD.TE_PAT = [
-  [/^Start (.+) timer$/, (m, t) => t.replace(/(d+) h/, '$1 గం.').replace(/(d+) min/, '$1 ని.') + ' టైమర్ పెట్టండి'],
-  [/^Step (d+) of (d+)$/, 'దశ $1 / $2'],
-  [/^The building blocks that turn a home cook into a great cook. (d+) sauces, gravies, masalas, tadkas, chutneys, pickles, stocks, doughs, toppings, sides and the numbers chefs remember, each explained step by step$/, 'ఇంటి వంటవారిని గొప్ప చెఫ్‌గా మార్చే పునాదులు: $1 సాస్‌లు, గ్రేవీలు, మసాలాలు, పోపులు, పచ్చళ్ళు, ఊరగాయలు, స్టాక్‌లు, పిండ్లు, టాపింగ్‌లు, సైడ్‌లు & చెఫ్‌లు గుర్తుంచుకునే కొలతలు, ప్రతిదీ దశలవారీగా'],
+  [/^Start (.+) timer$/, (m, t) => t.replace(/(\d+) h/, '$1 గం.').replace(/(\d+) min/, '$1 ని.') + ' టైమర్ పెట్టండి'],
+  [/^Step (\d+) of (\d+)$/, 'దశ $1 / $2'],
+  [/^The building blocks that turn a home cook into a great cook. (\d+) sauces, gravies, masalas, tadkas, chutneys, pickles, stocks, doughs, toppings, sides and the numbers chefs remember, each explained step by step$/, 'ఇంటి వంటవారిని గొప్ప చెఫ్‌గా మార్చే పునాదులు: $1 సాస్‌లు, గ్రేవీలు, మసాలాలు, పోపులు, పచ్చళ్ళు, ఊరగాయలు, స్టాక్‌లు, పిండ్లు, టాపింగ్‌లు, సైడ్‌లు & చెఫ్‌లు గుర్తుంచుకునే కొలతలు, ప్రతిదీ దశలవారీగా'],
   [/^([\d½¼¾⅓⅔⅛.,/–-]+ ?)(tsp|tbsp|cup|cups|pinch|piece|pieces|leaves|cloves|handful|sprigs?)$/, (m, n, u) => n + DD.TE[u]],
   [/^(\d+)% of a day$/, 'రోజువారీలో $1%'], [/^(\d+) ingredients or less$/, '$1 లేదా తక్కువ పదార్థాలు'], [/^High fibre \((\d+) g\+\)$/, 'ఎక్కువ పీచు ($1 గ్రా+)'],
   [/^I have (\d+) minutes$/, 'నా దగ్గర $1 నిమిషాలు ఉన్నాయి'], [/^(\d+) stars?$/, '$1 నక్షత్రాలు'], [/^Practice it in (\d+) dishes$/, '$1 వంటకాల్లో సాధన చేయండి'],

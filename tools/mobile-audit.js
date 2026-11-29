@@ -9,7 +9,7 @@ const ROUTES = [
   ['filters', '#/explore', `(() => { const b = [...document.querySelectorAll('button')].find((x) => /filter/i.test(x.textContent) || x.dataset.act === 'open-filters'); if (b) b.click(); return b ? b.textContent.trim() : 'no filter button'; })()`],
   ['dish', '#/dish/paneer-butter-masala'],
   ['dish2', '#/dish/chole-bhature'],
-  ['steps', '#/dish/masala-dosa', `(() => { const st = document.querySelector('.steps'); const h = document.querySelector('.dish-title'); const app = document.querySelector('#app'); app.innerHTML = ''; app.appendChild(h); app.appendChild(st); return st.children.length; })()`],
+  ['steps', '#/dish/' + (process.env.DD_DISH || 'masala-dosa'), `(() => { const st = document.querySelector('.steps'); const h = document.querySelector('.dish-title'); const app = document.querySelector('#app'); app.innerHTML = ''; app.appendChild(h); app.appendChild(st); return st.children.length; })()`],
   ['cook', '#/cook/paneer-butter-masala'],
   ['pantry', '#/pantry'],
   ['countries', '#/countries'],

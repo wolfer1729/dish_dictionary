@@ -29,5 +29,6 @@ Helper scripts used to add dishes, check them and fetch photos. Run them with No
 
 ## Detailed steps + Telugu recipe text
 - Files `js/data/detail-N.js` (loaded right after core.js) call `DD.detail(id, { steps, te: { name, desc, steps } })`. English `steps` replace the dish's steps; Telugu steps must line up one-to-one (`[title, text, tip]`), timers come from the English.
+- `node tools/add-detail.js N` registers a new `detail-N.js` (index.html, sw.js + cache bump, validator).
 - `node tools/detailcheck.js` checks every detail file and prints coverage (Indian dishes done / total).
 - `tools/dumpdish.js id id ...` (scratch) prints a dish's current ingredients and steps to write from.
