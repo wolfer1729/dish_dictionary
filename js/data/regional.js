@@ -1127,6 +1127,28 @@
   ADD('pizza', ['pizza-marinara', 'quattro-formaggi', 'pizza-funghi', 'pizza-ortolana', 'pizza-patate', 'pizza-fritta', 'calzone', 'pesto-pizza', 'sfincione', 'ny-cheese-pizza', 'detroit-pizza', 'deep-dish-pizza', 'paneer-tikka-pizza', 'farmhouse-pizza', 'flammkuchen']);
   ADD('veg-soups', ['hot-sour-soup']);
 
+  /* ---------------- batch 13 ---------------- */
+  F('cream-soups', 'Creamy blended soups', ['potato-leek-soup', 'vichyssoise', 'carrot-ginger-soup', 'broccoli-cheddar-soup', 'cauliflower-soup', 'corn-potage', 'palak-soup', 'red-pepper-soup', 'cream-of-mushroom', 'pumpkin-soup', 'tomato-soup'], [
+    ['France', 'Velouté: soups thickened with a light roux and finished with cream.'],
+    ['Scotland', 'Cullen skink: creamy potato soup (usually with smoked fish).'],
+  ]);
+  ADD('veg-soups', ['potato-leek-soup', 'vichyssoise', 'carrot-ginger-soup', 'broccoli-cheddar-soup', 'red-pepper-soup', 'cauliflower-soup', 'split-pea-soup', 'avgolemono', 'stracciatella', 'mushroom-barley-soup', 'shchi', 'hungarian-mushroom-soup', 'sopa-de-ajo', 'adas-bi-hamod', 'yayla-corbasi', 'black-bean-soup', 'sopa-de-tortilla', 'sopa-de-fideo', 'chupe-de-quinoa', 'changua', 'egg-drop-soup', 'veg-wonton-soup', 'corn-potage', 'kenchinjiru', 'doenjang-jjigae', 'canh-chua-chay', 'tamatar-shorba', 'palak-soup', 'dal-shorba', 'egusi-soup']);
+  ADD('potatoes-europe', ['potato-leek-soup', 'vichyssoise']);
+  ADD('bean-stews', ['split-pea-soup', 'black-bean-soup']);
+  ADD('mexico-tortilla', ['sopa-de-tortilla']);
+  ADD('eggs', ['avgolemono', 'stracciatella', 'egg-drop-soup', 'sopa-de-ajo', 'changua']);
+  ADD('mushrooms', ['mushroom-barley-soup', 'hungarian-mushroom-soup']);
+  ADD('borscht', ['shchi']);
+  ADD('lentils-world', ['adas-bi-hamod']);
+  ADD('yogurt-curry', ['yayla-corbasi']);
+  ADD('dumplings', ['veg-wonton-soup']);
+  ADD('japanese-soups', ['corn-potage', 'kenchinjiru']);
+  ADD('kimchi-stews', ['doenjang-jjigae']);
+  ADD('tomato-soup', ['tamatar-shorba', 'red-pepper-soup']);
+  ADD('greens', ['palak-soup', 'egusi-soup']);
+  ADD('dal', ['dal-shorba']);
+  ADD('peru', ['chupe-de-quinoa']);
+
   /* ---------------- index ---------------- */
   DD.familyOf = {};
   for (const f of DD.FAMILIES) {

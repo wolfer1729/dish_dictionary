@@ -1,6 +1,6 @@
 const fs = require('fs'), path = require('path');
 const [ROOT, SP] = process.argv.slice(2);
-const ids = ['js/data/world-more-11.js'].flatMap((f) => [...fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/id: '([a-z0-9-]+)'/g)].map((m) => m[1]));
+const ids = ['js/data/world-more-12.js'].flatMap((f) => [...fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/id: '([a-z0-9-]+)'/g)].map((m) => m[1]));
 let s = fs.readFileSync(path.join(SP, 'mobile-audit.js'), 'utf8');
 s = s.replace(/const ROUTES = \[[\s\S]*?\n\];/, 'const ROUTES = ' + JSON.stringify(ids.map((id) => [id, '#/dish/' + id])) + ';');
 s = s.replace("await send('Page.navigate', { url: base + hash }); await sleep(1300);", "await send('Page.navigate', { url: base + hash }); await sleep(700);");
