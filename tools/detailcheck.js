@@ -10,10 +10,11 @@ for (const f of files) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8
 const DD = ctx.DD, problems = [];
 const TE = /[ఀ-౿]/, TECH = /\[\[([\w-]+)(?:\|[^\]]+)?\]\]/g;
 const techOk = (s, where) => { for (const m of String(s || '').matchAll(TECH)) if (!DD.tech[m[1]]) problems.push(`${where}: unknown technique [[${m[1]}]]`); };
-let words = 0, teCount = 0;
+let words = 0, teCount = 0, rewritten = 0;
 for (const [id, det] of Object.entries(DD.DETAIL || {})) {
   const d = DD.byId[id];
   if (!d) { problems.push(`${id}: no such dish`); continue; }
+  if (det.steps) rewritten++;
   if (det.steps) det.steps.forEach((s, i) => {
     if (!s[0] || !s[1]) problems.push(`${id} step ${i + 1}: missing title or text`);
     if (s[2] != null && typeof s[2] !== 'number') problems.push(`${id} step ${i + 1}: timer must be a number`);
@@ -36,5 +37,5 @@ for (const [id, det] of Object.entries(DD.DETAIL || {})) {
 }
 const india = DD.dishes.filter((d) => d.country === 'India');
 const done = Object.keys(DD.DETAIL || {}).filter((id) => DD.byId[id]);
-console.log(`Detailed dishes: ${done.length} (${teCount} with Telugu) · Indian dishes done: ${done.filter((id) => DD.byId[id].country === 'India').length} of ${india.length} · avg ${Math.round(words / Math.max(1, done.length))} words of steps per dish`);
+console.log(`Detailed dishes: ${done.length} (${teCount} with Telugu) · Indian dishes done: ${done.filter((id) => DD.byId[id].country === 'India').length} of ${india.length} · ${rewritten} with rewritten English steps (avg ${Math.round(words / Math.max(1, rewritten))} words)`);
 console.log(problems.length ? problems.join('\n') : 'NO PROBLEMS');
