@@ -11,6 +11,7 @@
     [/^\/?$/, () => V.home()],
     [/^\/explore$/, (m, qs) => V.explore(qs)],
     [/^\/countries$/, (m, qs) => V.countryPicker(qs)],
+    [/^\/ingredients$/, (m, qs) => V.ingredientsPage(qs)],
     [/^\/dish\/([\w-]+)$/, (m) => V.dish(m[1])],
     [/^\/cook\/([\w-]+)$/, (m) => V.cook(m[1])],
     [/^\/pantry$/, () => V.pantry()],
@@ -65,6 +66,7 @@
       toast(on ? '♥ Saved to your kitchen' : 'Removed from saved', on ? { href: '#/me', label: 'View' } : null);
     },
     tech(el) { V.techModal(el.dataset.id); },
+    ing(el) { V.ingModal(el.dataset.k); },
     timer(el) { Timers.start(el.dataset.label, +el.dataset.min); },
     plan(el) { V.planModal(el.dataset.id); },
     cooked(el) { V.cookedModal(el.dataset.id); },

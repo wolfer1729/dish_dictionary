@@ -6,6 +6,7 @@
   const { esc, rich, fmtMin, fmtNum, temp, openModal, toast } = U;
 
   const TOOLS = [
+    ['#/ingredients', '🥕', 'Ingredient guide', 'Every ingredient with Telugu & Hindi names, how to choose it and what to swap.'],
     ['fix', '🩹', 'Fix my dish', 'Too salty? Too spicy? Split sauce? Rescues for every disaster.'],
     ['subs', '🔁', 'Substitutions', 'Missing an ingredient? What to use instead.'],
     ['temps', '🌡️', 'Temperature guide', 'Meat doneness, frying oil and oven temperatures.'],
@@ -211,7 +212,7 @@
       <div class="section-title"><h2>Foundations course</h2><span class="line"></span><span class="small muted">${doneN}/${DD.lessons.length} done</span></div>
       <div class="learn-grid">${DD.lessons.map((l, i) => `<a class="lesson-card ${S.lessons.includes(l.id) ? 'done' : ''}" href="#/learn/${l.id}"><span class="ico">${l.icon}</span><span><span class="n">Lesson ${i + 1} · ${l.mins} min</span><h3>${esc(l.title)}</h3><p>${esc(l.sum)}</p></span></a>`).join('')}</div>
       <div class="section-title"><h2>Kitchen toolkit</h2><span class="line"></span></div>
-      <div class="tool-grid">${TOOLS.map(([id, ico, t, s]) => `<a class="tool" href="#/learn/${id}"><span class="ico">${ico}</span><b>${t}</b><small>${s}</small></a>`).join('')}</div>
+      <div class="tool-grid">${TOOLS.map(([id, ico, t, s]) => `<a class="tool" href="${id[0] === '#' ? id : '#/learn/' + id}"><span class="ico">${ico}</span><b>${t}</b><small>${s}</small></a>`).join('')}</div>
       <div class="section-title"><h2>Most-used techniques</h2><span class="line"></span><a class="small" href="#/learn/glossary" style="color:var(--accent);font-weight:600;text-decoration:none">All ${DD.techList.length} →</a></div>
       <div class="gloss-grid">${DD.techList.map((t) => [t, DD.dishes.filter((d) => d.techs.includes(t.id)).length]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([t, n]) => `<button class="gloss" data-act="tech" data-id="${t.id}"><span class="ico">${t.icon}</span><span><b>${esc(t.name)}</b><small>Used in ${n} dishes</small></span></button>`).join('')}</div>`,
     };

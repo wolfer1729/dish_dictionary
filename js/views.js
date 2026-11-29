@@ -392,6 +392,14 @@
   };
 
   /* ---------------- DISH ---------------- */
+  // An ingredient name as a tappable link to its guide card (and its Telugu name when Telugu is on).
+  function ingName(name) {
+    const x = DD.ingFind && DD.ingFind(name);
+    if (!x) return esc(name);
+    return `<button type="button" class="ing-link" data-act="ing" data-k="${x.key}" title="What is this?">${esc(name)}</button>${S.prefs.lang === 'te' ? ` <span class="ing-te" lang="te">${esc(x.te)}</span>` : ''}`;
+  }
+  V.ingName = ingName;
+
   function ingHTML(d, scale) {
     let out = '', open = false;
     for (const it of d.ing) {
@@ -403,7 +411,7 @@
       if (!open) { out += '<ul class="ing">'; open = true; }
       const [q, u, name, note] = it;
       const [n, uu] = qty(q, u, scale);
-      out += `<li><label><input type="checkbox"><span class="q">${q == null ? '' : esc(n + ' ' + uu)}</span><span><span class="n">${esc(name)}</span>${note ? ` <span class="note">${esc(note)}</span>` : ''}${q == null ? ' <span class="note">(to taste)</span>' : ''}</span></label></li>`;
+      out += `<li><label><input type="checkbox"><span class="q">${q == null ? '' : esc(n + ' ' + uu)}</span><span><span class="n">${ingName(name)}</span>${note ? ` <span class="note">${esc(note)}</span>` : ''}${q == null ? ' <span class="note">(to taste)</span>' : ''}</span></label></li>`;
     }
     return out + (open ? '</ul>' : '');
   }
@@ -514,7 +522,7 @@
             <div class="seg"><button data-act="set-units" data-v="metric" class="${S.prefs.units === 'metric' ? 'on' : ''}">Metric</button><button data-act="set-units" data-v="us" class="${S.prefs.units === 'us' ? 'on' : ''}">US</button></div>
           </div>
           <div id="ingList">${ingHTML(d, serv / d.serves)}</div>
-          <p class="small muted" style="margin-top:12px">Tick items off as you gather them. This is your <button class="tech" data-act="tech" data-id="mise-en-place">mise en place</button>.</p>
+          <p class="small muted" style="margin-top:12px">Tick items off as you gather them. This is your <button class="tech" data-act="tech" data-id="mise-en-place">mise en place</button>. Tap an <span class="ing-link-demo">underlined ingredient</span> to see what it is, its Telugu and Hindi names, and what to use instead.</p>
           ${d.equip && d.equip.length ? `<div class="equip"><b>🍳 Equipment</b><ul>${d.equip.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
         </aside>
 

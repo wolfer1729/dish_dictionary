@@ -12,6 +12,7 @@ const ROUTES = [
   ['cook', '#/cook/paneer-butter-masala'],
   ['pantry', '#/pantry'],
   ['countries', '#/countries'],
+  ['ingredients', '#/ingredients'],
   ['cpicked', '#/countries?c=India,Italy', `(() => { const r = document.querySelector('#cresults .grid'); const b = document.querySelector('#cbar'); return (r ? r.children.length : 0) + ' cards, bar ' + (b && !b.hidden ? 'shown' : 'hidden'); })()`],
   ['learn', '#/learn'],
   ['lesson', '#/learn/dhaba-secrets'],
@@ -20,6 +21,7 @@ const ROUTES = [
   ['me', '#/me'],
   ['add', '#/add'],
   ['palette', '#/', `(() => { const b = document.querySelector('[data-act="palette"]'); if (b) b.click(); return !!b; })()`],
+  ['ingcard', '#/dish/paneer-butter-masala', `(() => { const b = document.querySelector('.ing-link'); if (b) b.click(); return b ? b.textContent : false; })()`],
   ['tech', '#/dish/paneer-butter-masala', `(() => { const b = document.querySelector('[data-act="tech"]'); if (b) b.click(); return !!b; })()`],
 ];
 function audit() {

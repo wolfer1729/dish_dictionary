@@ -1021,3 +1021,28 @@ body { padding-left: var(--safe-l); padding-right: var(--safe-r); }
   .cpick-bar { bottom: calc(76px + var(--safe-b)); width: calc(100vw - 20px); }
   .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- Ingredient guide: tappable ingredients, ingredient card and page ---------- */
+.ing-link, .ing-link-demo { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer;
+  text-decoration: underline dotted color-mix(in srgb, var(--accent) 70%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.ing-link:hover, .ing-link:focus-visible { color: var(--accent); text-decoration-style: solid; }
+.ing-te { font-size: .82rem; color: var(--ink-3); }
+.ing-card-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; padding-right: 30px; }
+.ing-card-head .ico { font-size: 2.6rem; line-height: 1; }
+.ing-names { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font-weight: 600; }
+.ing-names span { display: inline-flex; flex-direction: column; font-size: 1rem; }
+.ing-names small { font-size: .7rem; font-weight: 500; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+.ing-uses { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.ing-uses a { display: inline-flex; gap: 6px; align-items: center; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; color: var(--ink); text-decoration: none; background: var(--surface); }
+.ing-uses a:hover { border-color: var(--accent); }
+.ing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.ing-tile { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.ing-tile:hover { border-color: var(--accent); }
+.ing-tile .ie { font-size: 1.6rem; flex-shrink: 0; }
+.ing-tile .in { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.ing-tile .in b { font-size: .92rem; overflow-wrap: anywhere; }
+.ing-tile .in small { color: var(--ink-3); font-size: .8rem; overflow-wrap: anywhere; }
+.ing-tile[hidden], .ing-sec[hidden] { display: none; }
+@media (max-width: 880px) { .ing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ing-link { padding: 6px 0; margin: -6px 0; }
+.ing-link-demo { white-space: nowrap; cursor: default; }
