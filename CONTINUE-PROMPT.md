@@ -39,3 +39,10 @@ Continue growing Dish Dictionary with new batches of dishes, the same way as bef
 3. Countries that still have only 1–2 dishes.
 
 Stop at about 1,250 dishes and ask me whether to go on. On 2026-11-29 the app had 1,155 dishes from 123 countries (pizzas, burgers, sandwiches, soups and a Countries page added).
+
+**Second track: detailed steps + Telugu recipe text (the user asked for this on 2026-11-29)**
+Already done: tappable ingredients with an ingredient guide (`js/data/ingredients-*.js`, `#/ingredients`), a Telugu switch for menus and labels (`js/data/te.js`, `js/i18n.js`, the అ/EN button), and the Chef's library (`js/data/chef-*.js`, `#/chef`, 95 preparations).
+Still to do, batch by batch, Indian dishes first:
+- Rewrite each dish's steps in more detail: what to look, smell and listen for, exact heat, how to tell it is done, and what to do if it goes wrong.
+- Add Telugu text for the same dishes (dish name, short description and steps), and show it when the language is Telugu. Unknown text must stay English.
+- Add new interface labels to `js/data/te.js`, and check with `node tools/uitext.js ROOT OUT BROWSER te` and `DD_LANG=te node tools/mobile-audit.js ...`.
