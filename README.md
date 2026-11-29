@@ -7,6 +7,7 @@ A world recipe app that teaches a complete beginner to cook like a professional,
 - **Every course**: mains, soups, starters, salads, sides, chutneys and dips, breads, breakfasts, snacks and street food, desserts and drinks.
 - **Nutrition for every dish**: calories, protein, carbs, fat, fibre, sugar and sodium per serving or for the whole recipe, with filters and sorting.
 - **255 dishes with 5 ingredients or less** (salt, pepper, oil and water don't count), plus a set of easy weeknight dinners.
+- **Countries page**: pick one or more of the countries (grouped by continent, with search) and see all their dishes at once.
 - **Regional styles**: 136 dish families (dosa, biryani, dal, pancakes, noodles…) link the same dish as cooked in different regions, with notes on other local versions.
 - **Reference photos**: freely licensed photos from Wikimedia Commons, stored locally with author and license credit.
 

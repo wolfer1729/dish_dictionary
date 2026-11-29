@@ -106,7 +106,7 @@
       </section>
 
       <section class="block">
-        <div class="block-head"><div><h2>Travel by region</h2><p>Every cuisine has its own logic. Pick a destination.</p></div></div>
+        <div class="block-head"><div><h2>Travel by region</h2><p>Every cuisine has its own logic. Pick a destination.</p></div><a class="btn sm" href="#/countries">🌍 All ${nC} countries</a></div>
         <div class="region-grid">${regions.map(({ r, info, n, flags }) => `
           <a class="region" style="--h:${info.hue}" href="#/explore?region=${encodeURIComponent(r)}">
             <span class="r-emoji" aria-hidden="true">${info.emoji}</span>
@@ -294,6 +294,7 @@
           <div class="results-bar">
             <div class="count" id="count"></div>
             <button class="btn sm filter-toggle" data-do="open-filters">⚙️ Filters <span class="badge" id="fcount"></span></button>
+            <a class="btn sm" href="#/countries${F.country.length ? '?c=' + F.country.map(encodeURIComponent).join(',') : ''}">🌍 Countries</a>
             <select class="select" id="fsort" aria-label="Sort">${Object.entries(SORTS).map(([k, [l]]) => `<option value="${k}" ${F.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
             <div class="seg" role="group" aria-label="Layout"><button data-do="view" data-v="grid" class="${F.view === 'grid' ? 'on' : ''}" aria-label="Grid">▦</button><button data-do="view" data-v="list" class="${F.view === 'list' ? 'on' : ''}" aria-label="List">☰</button></div>
             <button class="btn sm" data-do="random" title="Random dish from these results">🎲</button>
@@ -996,6 +997,71 @@
             toast('✅ Backup restored'); setTimeout(() => location.reload(), 600);
           }).catch(() => toast('⚠️ That file could not be read'));
         });
+      },
+    };
+  };
+
+  /* ---------------- COUNTRIES: pick one or more countries and see their dishes ---------------- */
+  V.countryPicker = function (qs) {
+    const p = new URLSearchParams(qs || '');
+    const all = countries();
+    const sel = new Set((p.get('c') || '').split(',').filter((c) => all.some((x) => x.name === c)));
+    const regions = Object.keys(DD.REGIONS).filter((r) => all.some((c) => c.region === r));
+    const tile = (c) => `<button type="button" class="ctile ${sel.has(c.name) ? 'on' : ''}" data-c="${esc(c.name)}" data-s="${esc(c.name.toLowerCase())}" aria-pressed="${sel.has(c.name)}">
+        <span class="cf" aria-hidden="true">${c.flag}</span><span class="cn">${esc(c.name)}</span><span class="cc">${c.n}</span></button>`;
+    return {
+      title: 'Dishes by country',
+      html: `
+      <div class="page-head"><p class="eyebrow">Countries</p><h1>Pick a country, see its dishes</h1>
+        <p class="lead">${all.length} countries. Tap one or more; their dishes appear below.</p></div>
+      <div class="cpick-tools">
+        <input class="input" id="csearch" type="search" placeholder="Search a country…" aria-label="Search countries">
+        <div class="chips cpick-regions">${regions.map((r) => `<a class="chip" href="#cr-${r.replace(/\W+/g, '-')}" data-jump="cr-${r.replace(/\W+/g, '-')}">${DD.REGIONS[r].emoji} ${esc(r)}</a>`).join('')}</div>
+      </div>
+      ${regions.map((r) => `<section class="cpick-region" id="cr-${r.replace(/\W+/g, '-')}"><h2 class="cpick-h">${DD.REGIONS[r].emoji} ${esc(r)}</h2>
+        <div class="cgrid">${all.filter((c) => c.region === r).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).map(tile).join('')}</div></section>`).join('')}
+      <p class="empty small muted" id="cnone" hidden>No country matches that search.</p>
+      <section class="block" id="cresults"></section>
+      <div class="cpick-bar" id="cbar" hidden>
+        <span id="cbartext"></span>
+        <button class="btn sm ghost" data-cdo="clear">Clear</button>
+        <button class="btn sm" data-cdo="show">See dishes ↓</button>
+        <a class="btn sm primary" id="cexplore" href="#/explore">Open in Explore</a>
+      </div>`,
+      mount(root) {
+        const results = root.querySelector('#cresults'), bar = root.querySelector('#cbar');
+        const draw = () => {
+          root.querySelectorAll('.ctile').forEach((t) => { const on = sel.has(t.dataset.c); t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); });
+          const names = [...sel];
+          history.replaceState(null, '', '#/countries' + (names.length ? '?c=' + names.map(encodeURIComponent).join(',') : ''));
+          if (!names.length) { results.innerHTML = ''; bar.hidden = true; return; }
+          const list = DD.pool().filter((d) => sel.has(d.country)).sort((a, b) => a.country.localeCompare(b.country) || a.name.localeCompare(b.name));
+          const flags = names.map((n) => (all.find((c) => c.name === n) || {}).flag || '').join(' ');
+          const href = '#/explore?country=' + names.map(encodeURIComponent).join(',');
+          results.innerHTML = `<div class="block-head"><div><h2>${flags} ${list.length} dishes</h2><p>${esc(names.join(', '))}</p></div><a class="btn sm" href="${href}">Filter further in Explore →</a></div>
+            ${list.length ? `<div class="grid">${cards(list)}</div>` : '<p class="muted">No dishes here with the Veg switch on.</p>'}`;
+          root.querySelector('#cbartext').textContent = `${flags} ${list.length} dishes · ${names.length} ${names.length === 1 ? 'country' : 'countries'}`;
+          root.querySelector('#cexplore').href = href;
+          bar.hidden = false;
+        };
+        root.addEventListener('click', (e) => {
+          const t = e.target.closest('.ctile');
+          if (t) { sel.has(t.dataset.c) ? sel.delete(t.dataset.c) : sel.add(t.dataset.c); draw(); return; }
+          const j = e.target.closest('[data-jump]');
+          if (j) { e.preventDefault(); const el = root.querySelector('#' + j.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+          const b = e.target.closest('[data-cdo]');
+          if (!b) return;
+          if (b.dataset.cdo === 'clear') { sel.clear(); draw(); }
+          if (b.dataset.cdo === 'show') results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        root.querySelector('#csearch').addEventListener('input', (e) => {
+          const q = e.target.value.trim().toLowerCase();
+          let shown = 0;
+          root.querySelectorAll('.ctile').forEach((t) => { const ok = !q || t.dataset.s.includes(q); t.hidden = !ok; if (ok) shown++; });
+          root.querySelectorAll('.cpick-region').forEach((s) => { s.hidden = ![...s.querySelectorAll('.ctile')].some((t) => !t.hidden); });
+          root.querySelector('#cnone').hidden = shown > 0;
+        });
+        draw();
       },
     };
   };

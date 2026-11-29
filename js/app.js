@@ -10,6 +10,7 @@
   const ROUTES = [
     [/^\/?$/, () => V.home()],
     [/^\/explore$/, (m, qs) => V.explore(qs)],
+    [/^\/countries$/, (m, qs) => V.countryPicker(qs)],
     [/^\/dish\/([\w-]+)$/, (m) => V.dish(m[1])],
     [/^\/cook\/([\w-]+)$/, (m) => V.cook(m[1])],
     [/^\/pantry$/, () => V.pantry()],

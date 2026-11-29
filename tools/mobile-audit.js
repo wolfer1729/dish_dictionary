@@ -11,6 +11,8 @@ const ROUTES = [
   ['dish2', '#/dish/chole-bhature'],
   ['cook', '#/cook/paneer-butter-masala'],
   ['pantry', '#/pantry'],
+  ['countries', '#/countries'],
+  ['cpicked', '#/countries?c=India,Italy', `(() => { const r = document.querySelector('#cresults .grid'); const b = document.querySelector('#cbar'); return (r ? r.children.length : 0) + ' cards, bar ' + (b && !b.hidden ? 'shown' : 'hidden'); })()`],
   ['learn', '#/learn'],
   ['lesson', '#/learn/dhaba-secrets'],
   ['planner', '#/planner'],

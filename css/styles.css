@@ -995,3 +995,29 @@ body { padding-left: var(--safe-l); padding-right: var(--safe-r); }
   .timer-dock { bottom: calc(80px + var(--safe-b)); right: max(10px, var(--safe-r)); }
   body.cooking .timer-dock { bottom: calc(96px + var(--safe-b)); }
 }
+
+/* ---------- Countries page: pick countries, see their dishes ---------- */
+.cpick-tools { position: sticky; top: var(--top-h); z-index: 20; background: var(--bg); padding: 10px 0 8px; margin-bottom: 6px; }
+.cpick-tools .input { width: 100%; margin-bottom: 8px; }
+.cpick-regions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.cpick-regions .chip { white-space: nowrap; flex-shrink: 0; }
+.cpick-region { scroll-margin-top: calc(var(--top-h) + 110px); margin: 18px 0 6px; }
+.cpick-h { font-size: 1.15rem; margin: 0 0 10px; }
+.cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.ctile { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+.ctile:hover { border-color: var(--accent); }
+.ctile .cf { font-size: 1.5rem; line-height: 1; flex-shrink: 0; }
+.ctile .cn { flex: 1; min-width: 0; font-weight: 600; font-size: .9rem; line-height: 1.2; overflow-wrap: anywhere; }
+.ctile .cc { flex-shrink: 0; font-size: .78rem; font-weight: 700; color: var(--ink-3); background: var(--surface-2); border-radius: 999px; padding: 2px 8px; }
+.ctile.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); box-shadow: inset 0 0 0 1px var(--accent); }
+.ctile.on .cc { background: var(--accent); color: #fff; }
+.ctile[hidden], .cpick-region[hidden] { display: none; }
+#cresults { scroll-margin-top: calc(var(--top-h) + 10px); padding-bottom: 80px; }
+.cpick-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + var(--safe-b)); z-index: 46; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+  max-width: min(680px, calc(100vw - 24px)); padding: 10px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+.cpick-bar #cbartext { font-weight: 700; font-size: .9rem; margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.cpick-bar[hidden] { display: none; }
+@media (max-width: 880px) {
+  .cpick-bar { bottom: calc(76px + var(--safe-b)); width: calc(100vw - 20px); }
+  .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
