@@ -243,10 +243,16 @@ DD.TE = {
   'Baste': 'కొవ్వు పోస్తూ వండడం', 'Wash rice': 'బియ్యం కడగడం', 'Mount with butter': 'చివర్లో వెన్న కలపడం', 'Dredge': 'పిండిలో దొర్లించడం', 'Breading (pané)': 'బ్రెడ్ పొడి అద్దడం', 'Skim': 'పైన తెట్టు తీయడం',
   'Wilt': 'ఆకులు వాడేలా మగ్గించడం', 'Soak & cook dried legumes': 'పప్పులు నానబెట్టి ఉడికించడం', 'Pleat & seal dumplings': 'డంప్లింగ్‌లు మడిచి మూయడం', 'Bhuna (frying the masala)': 'భునా (మసాలా వేయించడం)',
   'Dum (sealed steam cooking)': 'దమ్ (మూసి ఆవిరిపై వంట)', 'Dhungar (charcoal smoking)': 'ధుంగార్ (బొగ్గు పొగ)', 'Ferment a batter': 'పిండి పులియబెట్టడం', 'Roll rotis & parathas': 'రొట్టెలు, పరాటాలు వత్తడం',
+  /* ---- chef's library ---- */
+  'Makes': 'తయారయ్యేది', 'Keeps': 'నిల్వ', 'Time': 'సమయం', 'The rules': 'నియమాలు', 'Use it in': 'ఇందులో వాడండి', 'Also in the cooking school': 'వంట బడిలో ఇంకా',
+  'Tap an underlined ingredient to see what it is': 'గీత ఉన్న పదార్థం తాకితే అది ఏమిటో తెలుస్తుంది', 'Fix my dish ': 'నా వంటకం సరిచేయండి',
+  'Mother sauces, gravy bases, masalas, tadkas, chutneys, pickles, doughs, toppings & ratios': 'మూల సాస్‌లు, గ్రేవీలు, మసాలాలు, పోపులు, పచ్చళ్ళు, ఊరగాయలు, పిండ్లు, టాపింగ్‌లు & కొలతలు',
+  'Plating like a professional ': 'నిపుణుడిలా వడ్డించడం',
 };
 
 // Labels that carry numbers or names. [pattern on the English text, Telugu replacement]
 DD.TE_PAT = [
+  [/^The building blocks that turn a home cook into a great cook. (d+) sauces, gravies, masalas, tadkas, chutneys, pickles, stocks, doughs, toppings, sides and the numbers chefs remember, each explained step by step$/, 'ఇంటి వంటవారిని గొప్ప చెఫ్‌గా మార్చే పునాదులు: $1 సాస్‌లు, గ్రేవీలు, మసాలాలు, పోపులు, పచ్చళ్ళు, ఊరగాయలు, స్టాక్‌లు, పిండ్లు, టాపింగ్‌లు, సైడ్‌లు & చెఫ్‌లు గుర్తుంచుకునే కొలతలు, ప్రతిదీ దశలవారీగా'],
   [/^([\d½¼¾⅓⅔⅛.,/–-]+ ?)(tsp|tbsp|cup|cups|pinch|piece|pieces|leaves|cloves|handful|sprigs?)$/, (m, n, u) => n + DD.TE[u]],
   [/^(\d+)% of a day$/, 'రోజువారీలో $1%'], [/^(\d+) ingredients or less$/, '$1 లేదా తక్కువ పదార్థాలు'], [/^High fibre \((\d+) g\+\)$/, 'ఎక్కువ పీచు ($1 గ్రా+)'],
   [/^I have (\d+) minutes$/, 'నా దగ్గర $1 నిమిషాలు ఉన్నాయి'], [/^(\d+) stars?$/, '$1 నక్షత్రాలు'], [/^Practice it in (\d+) dishes$/, '$1 వంటకాల్లో సాధన చేయండి'],

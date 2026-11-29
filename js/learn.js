@@ -6,6 +6,7 @@
   const { esc, rich, fmtMin, fmtNum, temp, openModal, toast } = U;
 
   const TOOLS = [
+    ['#/chef', '👨‍🍳', "Chef's library", 'Mother sauces, gravy bases, masalas, tadkas, chutneys, pickles, doughs, toppings & ratios.'],
     ['#/ingredients', '🥕', 'Ingredient guide', 'Every ingredient with Telugu & Hindi names, how to choose it and what to swap.'],
     ['fix', '🩹', 'Fix my dish', 'Too salty? Too spicy? Split sauce? Rescues for every disaster.'],
     ['subs', '🔁', 'Substitutions', 'Missing an ingredient? What to use instead.'],

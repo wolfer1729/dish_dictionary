@@ -1057,3 +1057,36 @@ body { padding-left: var(--safe-l); padding-right: var(--safe-r); }
 .lang-te .ing .q { white-space: normal; max-width: 96px; line-height: 1.25; }
 .ing .n .ing-te { display: block; margin-top: 4px; font-size: .85rem; line-height: 1.3; }
 .ing-link { padding: 4px 0; margin: -4px 0; }
+
+/* ---------- Chef's library ---------- */
+.chef-jump { margin-bottom: 8px; }
+.chef-jump .chip .muted { font-size: .78em; margin-left: 2px; }
+.chef-sec { scroll-margin-top: calc(var(--top-h) + 12px); }
+.chef-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.chef-tile { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none; min-width: 0; }
+.chef-tile:hover { border-color: var(--accent); }
+.chef-tile .ico { font-size: 1.8rem; line-height: 1; flex-shrink: 0; }
+.chef-tile .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.chef-tile b { font-size: .96rem; overflow-wrap: anywhere; }
+.chef-tile small { font-size: .8rem; color: var(--ink-3); overflow-wrap: anywhere; }
+.chef-head h1 { display: flex; gap: 12px; align-items: center; }
+.chef-ico { font-size: .9em; }
+.chef-sub { margin: -4px 0 8px; color: var(--ink-3); font-size: 1.05rem; }
+.chef-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.chef-meta div { display: flex; flex-direction: column; padding: 10px 14px; border-radius: 12px; background: var(--surface-2); min-width: 120px; }
+.chef-meta small { color: var(--ink-3); font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; }
+.chef-body { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 28px; align-items: start; margin-top: 18px; }
+.chef-ing { position: sticky; top: calc(var(--top-h) + 14px); }
+.chef-tips { margin-top: 22px; }
+.chef-table-wrap { overflow-x: auto; margin-top: 18px; }
+.chef-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.chef-table th, .chef-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.chef-table th { font-weight: 600; width: 34%; }
+.chef-table td b { white-space: nowrap; }
+@media (max-width: 880px) {
+  .chef-body { grid-template-columns: 1fr; gap: 10px; }
+  .chef-ing { position: static; }
+  .chef-grid { grid-template-columns: 1fr; }
+  .chef-table th, .chef-table td { padding: 10px 6px; }
+  .chef-table td b { white-space: normal; }
+}

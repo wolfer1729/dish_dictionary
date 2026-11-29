@@ -15,6 +15,8 @@
     [/^\/dish\/([\w-]+)$/, (m) => V.dish(m[1])],
     [/^\/cook\/([\w-]+)$/, (m) => V.cook(m[1])],
     [/^\/pantry$/, () => V.pantry()],
+    [/^\/chef$/, () => V.chefLibrary()],
+    [/^\/chef\/([\w-]+)$/, (m) => V.chefItem(m[1])],
     [/^\/learn$/, () => V.learn()],
     [/^\/learn\/([\w-]+)$/, (m) => V.learn(m[1])],
     [/^\/planner$/, () => V.planner()],
@@ -41,7 +43,7 @@
     if (view.mount) view.mount(page);
     window.scrollTo(0, keepScroll ? y : 0);
     const section = path.split('/')[1] || 'home';
-    const navKey = section === 'dish' || section === 'cook' ? 'explore' : section === 'add' || section === 'edit' ? 'me' : section;
+    const navKey = section === 'dish' || section === 'cook' ? 'explore' : section === 'add' || section === 'edit' ? 'me' : section === 'chef' || section === 'ingredients' ? 'learn' : section;
     document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === navKey));
     if (!keepScroll) closeModal(true);
   }
@@ -143,6 +145,7 @@
       V.countries().filter((c) => c.name.toLowerCase().includes(q)).slice(0, 4).forEach((c) => out.push(['Countries', c.flag, c.name, `${c.n} ${c.n === 1 ? 'dish' : 'dishes'}`, '#/explore?country=' + encodeURIComponent(c.name)]));
       Object.keys(DD.REGIONS).filter((r) => r.toLowerCase().includes(q)).forEach((r) => out.push(['Regions', DD.REGIONS[r].emoji, r, DD.REGIONS[r].blurb, '#/explore?region=' + encodeURIComponent(r)]));
       DD.techList.filter((t) => t.name.toLowerCase().includes(q)).slice(0, 4).forEach((t) => out.push(['Techniques', t.icon, t.name, t.short.replace(/\{\{.*?\}\}|\[\[|\]\]/g, '').slice(0, 70) + '…', 'tech:' + t.id]));
+      (DD.CHEF ? DD.CHEF.items : []).filter((c) => (c.name + ' ' + c.te + ' ' + c.what).toLowerCase().includes(q)).slice(0, 4).forEach((c) => out.push(["Chef's library", c.icon, c.name, c.what.slice(0, 70) + '…', '#/chef/' + c.id]));
       DD.lessons.filter((l) => (l.title + ' ' + l.sum).toLowerCase().includes(q)).slice(0, 3).forEach((l) => out.push(['Lessons', l.icon, l.title, l.sum, '#/learn/' + l.id]));
       const ingHits = DD.pool().filter((d) => d.items.some((i) => i[2].toLowerCase().includes(q))).length;
       if (ingHits && q.length > 2) out.push(['Ingredients', '🥕', `Dishes with “${q}”`, `${ingHits} dishes use it`, '#/explore?q=' + encodeURIComponent(q)]);
