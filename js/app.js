@@ -71,6 +71,7 @@
     ing(el) { V.ingModal(el.dataset.k); },
     'toggle-lang'() { DD.setLang(S.prefs.lang === 'te' ? 'en' : 'te'); },
     'set-lang'(el) { DD.setLang(el.dataset.v); },
+    'set-zoom'(el) { S.prefs.zoom = +el.dataset.v; S.save('prefs'); location.reload(); },
     timer(el) { Timers.start(el.dataset.label, +el.dataset.min); },
     plan(el) { V.planModal(el.dataset.id); },
     cooked(el) { V.cookedModal(el.dataset.id); },

@@ -51,7 +51,7 @@ DD.TE = {
   'Light & healthy': 'తేలికగా, ఆరోగ్యంగా', 'Hot day': 'ఎండ రోజు', 'Cold day': 'చలి రోజు', 'Rainy day': 'వాన రోజు', 'Weekend brunch': 'వారాంతపు బ్రంచ్',
   'Festive': 'పండుగ', 'Festival': 'పండుగ', 'Lunch box': 'లంచ్ బాక్స్', 'Fasting': 'ఉపవాసం',
   'None': 'లేదు', 'Mild': 'తక్కువ కారం', 'Medium': 'మధ్యస్థ కారం', 'Hot': 'ఎక్కువ కారం', 'Fiery': 'చాలా కారం',
-  'breakfast': 'టిఫిన్', 'lunch': 'మధ్యాహ్న భోజనం', 'dinner': 'రాత్రి భోజనం', 'Breakfast': 'టిఫిన్', 'Lunch': 'మధ్యాహ్న భోజనం', 'Dinner': 'రాత్రి భోజనం',
+  'breakfast': 'టిఫిన్', 'lunch': 'మధ్యాహ్నం', 'dinner': 'రాత్రి', 'Breakfast': 'టిఫిన్', 'Lunch': 'మధ్యాహ్న భోజనం', 'Dinner': 'రాత్రి భోజనం',
 
   /* ---- regions ---- */
   'South Asia': 'దక్షిణాసియా', 'East Asia': 'తూర్పు ఆసియా', 'Southeast Asia': 'ఆగ్నేయాసియా', 'Middle East': 'మధ్యప్రాచ్యం', 'Africa': 'ఆఫ్రికా', 'Europe': 'యూరప్',
@@ -252,6 +252,7 @@ DD.TE = {
   'Pro tip': 'చిట్కా', 'Rest / wait': 'నానబెట్టడం / వేచి ఉండటం', 'Plan ahead': 'ముందే ప్లాన్ చేయండి', 'Next step': 'తర్వాతి దశ', 'Exit': 'బయటకు',
   'Back to recipe': 'వంటకానికి వెనక్కి', 'Log it again': 'మళ్ళీ నమోదు చేయండి', 'Rate it & get your stamp': 'రేటింగ్ ఇచ్చి ముద్ర పొందండి', 'Storage': 'నిల్వ',
   'Gather and prepare everything': 'అన్నీ సేకరించి సిద్ధం చేసుకోండి', 'Read aloud': 'బిగ్గరగా చదవండి',
+  'Text size': 'అక్షరాల పరిమాణం', 'Make all text bigger (phones start at 200%)': 'అక్షరాలన్నీ పెద్దవిగా చేయండి (ఫోన్‌లో 200% తో మొదలవుతుంది)',
 };
 
 // Labels that carry numbers or names. [pattern on the English text, Telugu replacement]

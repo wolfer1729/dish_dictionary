@@ -5,6 +5,7 @@ const [ROOT, OUT, BROWSER, WIDTHS = '360,390', SHOTS = '1', ONLY = ''] = process
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ROUTES = [
   ['home', '#/'],
+  ['probe', process.env.DD_PROBE_URL || '#/', process.env.DD_PROBE || '1'],
   ['explore', '#/explore'],
   ['filters', '#/explore', `(() => { const b = [...document.querySelectorAll('button')].find((x) => /filter/i.test(x.textContent) || x.dataset.act === 'open-filters'); if (b) b.click(); return b ? b.textContent.trim() : 'no filter button'; })()`],
   ['dish', '#/dish/paneer-butter-masala'],
@@ -35,7 +36,7 @@ function audit() {
   const desc = (el) => { const c = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 3).join('.') : ''; const t = (el.innerText || el.value || el.placeholder || '').trim().replace(/\s+/g, ' ').slice(0, 28); return el.tagName.toLowerCase() + c + (t ? ' "' + t + '"' : ''); };
   const all = [...document.querySelectorAll('body *')].filter(vis);
   const fixed = (el) => { for (let p = el; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).position === 'fixed') return true; return false; };
-  out.overflow = all.filter((el) => { const r = el.getBoundingClientRect(); return (r.right > W + 1 || r.left < -1) && !inScroller(el) && !fixed(el) && !el.matches('.skip'); }).slice(0, 10).map((el) => { const r = el.getBoundingClientRect(); return desc(el) + ' [' + Math.round(r.left) + '..' + Math.round(r.right) + ']'; });
+  out.overflow = all.filter((el) => { const r = el.getBoundingClientRect(); return (r.right > W + 1 || r.left < -1) && !inScroller(el) && !fixed(el) && !el.matches('.skip'); }).slice(0, (window.__ovmax || 10)).map((el) => { const r = el.getBoundingClientRect(); return desc(el) + ' [' + Math.round(r.left) + '..' + Math.round(r.right) + ']'; });
   out.insideFixed = all.filter((el) => fixed(el) && getComputedStyle(el).position !== 'fixed' && !inScroller(el)).filter((el) => { let p = el; while (p && getComputedStyle(p).position !== 'fixed') p = p.parentElement; const pr = p.getBoundingClientRect(); if (pr.left >= W - 1 || pr.right <= 1) return false; const r = el.getBoundingClientRect(); return r.right > W + 1; }).slice(0, 8).map((el) => desc(el) + ' right=' + Math.round(el.getBoundingClientRect().right));
   out.fixedOverflow = all.filter((el) => getComputedStyle(el).position === 'fixed').filter((el) => { const r = el.getBoundingClientRect(); return r.right > W + 1 || r.left < -1; }).map(desc);
   out.iosZoomInputs = [...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), select, textarea')].filter(vis).filter((el) => parseFloat(getComputedStyle(el).fontSize) < 16).slice(0, 8).map((el) => desc(el) + ' ' + getComputedStyle(el).fontSize);
@@ -58,6 +59,7 @@ function audit() {
     window.scrollTo(0, 0);
   }
   out.smallTaps = all.filter((el) => el.matches('a.btn,button,[role=button],label.btn,select,input:not([type=hidden]):not([type=checkbox]):not([type=radio])') && !fixed(el)).filter((el) => { const r = el.getBoundingClientRect(); return r.height < 32; }).map(desc).slice(0, 6);
+  out.wideAll = out.scrollWidth > screen.width ? [...document.querySelectorAll("body *")].filter((el) => el.getBoundingClientRect().right > screen.width + 0.5).slice(0, 20).map((el) => desc(el) + " left=" + Math.round(el.getBoundingClientRect().left) + " w=" + Math.round(el.getBoundingClientRect().width) + " right=" + Math.round(el.getBoundingClientRect().right)) : [];
   out.pageHeight = document.documentElement.scrollHeight;
   return out;
 }
@@ -78,17 +80,18 @@ function audit() {
   const base = 'file:///' + path.resolve(ROOT, 'index.html').replace(/\\/g, '/');
   for (const w of WIDTHS.split(',').map(Number)) {
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: 780, deviceScaleFactor: 2, mobile: true });
-    await send('Page.navigate', { url: base + '#/' }); await sleep(1500); if (process.env.DD_LANG) { await ev('(() => { const p = JSON.parse(localStorage.getItem("dd:prefs") || "{}"); p.lang = "' + process.env.DD_LANG + '"; localStorage.setItem("dd:prefs", JSON.stringify(p)); location.reload(); })()'); await sleep(1800); }
+    await send('Page.navigate', { url: base + '#/' }); await sleep(1500); if (process.env.DD_ZOOM) { await ev('(() => { const p = JSON.parse(localStorage.getItem("dd:prefs") || "{}"); p.zoom = ' + process.env.DD_ZOOM + '; localStorage.setItem("dd:prefs", JSON.stringify(p)); location.reload(); })()'); await sleep(1800); }
+    if (process.env.DD_LANG) { await ev('(() => { const p = JSON.parse(localStorage.getItem("dd:prefs") || "{}"); p.lang = "' + process.env.DD_LANG + '"; localStorage.setItem("dd:prefs", JSON.stringify(p)); location.reload(); })()'); await sleep(1800); }
     for (const [name, hash, act] of ROUTES) {
       if (ONLY && !ONLY.split(',').includes(name)) continue;
       await send('Page.navigate', { url: base + hash }); await sleep(1300);
       let actRes = '';
       if (act) { actRes = await ev(act); await sleep(800); }
       await ev('window.scrollTo(0,0)'); await sleep(200);
-      const a = await ev('(' + audit.toString() + ')()');
+      const a = await ev('window.__ovmax = ' + (+process.env.DD_OVMAX || 10) + '; (' + audit.toString() + ')()');
       if (!a || typeof a !== 'object') { console.log(`[${w}] ${name}: audit failed ${a}`); continue; }
       const issues = [];
-      if (a.innerWidth !== w || a.scrollWidth > w || a.scale !== 1) issues.push(`PAGE WIDER THAN PHONE (zooms out): innerWidth=${a.innerWidth} scrollWidth=${a.scrollWidth} scale=${a.scale}`);
+      if (a.innerWidth !== w || a.scrollWidth > w || a.scale !== 1) issues.push(`PAGE WIDER THAN PHONE (zooms out): innerWidth=${a.innerWidth} scrollWidth=${a.scrollWidth} scale=${a.scale}` + (a.wideAll && a.wideAll.length ? '\n      wider: ' + a.wideAll.join('\n      wider: ') : ''));
       for (const k of ['overflow', 'insideFixed', 'iosZoomInputs', 'clipped', 'overlaps', 'smallTaps']) if (a[k] && a[k].length) issues.push(k + ':\n      ' + a[k].join('\n      '));
       if (a.underTabbar && a.underTabbar !== 'ok') issues.push(a.underTabbar);
       console.log(`[${w}] ${name.padEnd(9)} h=${a.pageHeight}${act ? ' act=' + JSON.stringify(actRes) : ''}` + (issues.length ? '\n    ' + issues.join('\n    ') : '  OK'));

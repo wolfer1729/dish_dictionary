@@ -1092,3 +1092,47 @@ body { padding-left: var(--safe-l); padding-right: var(--safe-r); }
 }
 
 .te-soon { margin: 0 0 12px; }
+
+/* ---------- Text size (Me > Settings > Text size): scales every rem-based font; layout widths stay the same ---------- */
+html.zoomed body { font-size: 1rem; }
+html.zoomed .brand-name { font-size: 1.05rem; }
+/* The top bar and bottom tabs keep their normal size so they always fit. */
+html.zoomed .brand-name { font-size: 20px; }
+html.zoomed .nav a { font-size: 14.88px; }
+html.zoomed .veg-toggle { font-size: 13.76px; }
+html.zoomed .icon-btn { font-size: 14.4px; }
+html.zoomed .top-actions .icon-btn.lang-btn { font-size: 16.8px; }
+html.zoomed.lang-te .top-actions .icon-btn.lang-btn { font-size: 12.5px; }
+html.zoomed .search-trigger { font-size: 16px; }
+html.zoomed .tabbar a { font-size: 11.2px; }
+html.zoomed .tabbar a span { font-size: 20px; }
+html.zoomed .tabbar .badge { font-size: 10px; }
+@media (max-width: 520px) { html.zoomed .brand-name { font-size: 16.8px; } }
+/* Bigger text needs room to wrap. */
+html.zoomed .chip { white-space: normal; max-width: 100%; }
+html.zoomed .ed-row { flex-wrap: wrap; }
+html.zoomed .ing .q { min-width: 4.2em; flex-shrink: 0; }
+html.zoomed .emoji-pick button { font-size: 21px; }
+@media (max-width: 600px) {
+  html.zoomed .grid { grid-template-columns: minmax(0, 1fr); }
+  html.zoomed .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 460px) { html.zoomed .brand-name { display: none; } }
+.zoom-seg button { min-width: 0; padding-left: 8px; padding-right: 8px; }
+@media (max-width: 880px) { html.zoomed .chef-body { grid-template-columns: minmax(0, 1fr); } }
+html.zoomed .chef-body > *, html.zoomed .ed-grid > *, html.zoomed .fld, html.zoomed .ed-row > * { min-width: 0; }
+html.zoomed .input, html.zoomed .select { max-width: 100%; min-width: 0; }
+html.zoomed .kv { flex-wrap: wrap; gap: 8px; }
+html.zoomed .seg { flex-wrap: wrap; }
+html.zoomed .zoom-seg button { font-size: 14px; }
+@media (max-width: 880px) { .tabbar { max-width: 100vw; overflow: hidden; } .tabbar a { min-width: 0; } }
+html.zoomed body { overflow-wrap: anywhere; }
+html.zoomed .ml { white-space: normal; min-width: 0; }
+@media (max-width: 600px) {
+  html.zoomed .meta b { font-size: .8rem; }
+  html.zoomed .sit-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  html.zoomed .passport { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; }
+  html.zoomed .stamp { overflow-wrap: break-word; }
+}
