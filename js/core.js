@@ -153,8 +153,8 @@
     const t = S.prefs.lang === 'te' && d.te && d.te.steps && d.te.steps.length === d.steps.length ? d.te.steps : null;
     return t ? d.steps.map((s, i) => [t[i][0], t[i][1], s[2], s[3] ? t[i][2] || s[3] : t[i][2]]) : d.steps;
   };
-  /** The text size in use: the saved choice, or double on phones. */
-  DD.zoomNow = () => +S.prefs.zoom || (matchMedia('(max-width: 700px)').matches ? 2 : 1);
+  /** The text size in use (the saved choice, normal by default). */
+  DD.zoomNow = () => +S.prefs.zoom || 1;
   DD.teName = (d) => (S.prefs.lang === 'te' && d.te && d.te.name ? d.te.name : '');
   DD.addTech = function (t) { DD.tech[t.id] = t; DD.techList.push(t); };
 

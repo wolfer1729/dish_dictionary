@@ -21,8 +21,8 @@
   <script>
     // Apply saved theme before paint to avoid a flash.
     try { var p = JSON.parse(localStorage.getItem('dd:prefs') || '{}'); if (p.theme && p.theme !== 'auto') document.documentElement.setAttribute('data-theme', p.theme); } catch (e) {}
-    // Text size (Me > Settings > Text size). Phones start at double size unless a size was picked.
-    try { var z = +p.zoom || (matchMedia('(max-width: 700px)').matches ? 2 : 1); if (z !== 1) { var r = document.documentElement; r.style.fontSize = (z * 100) + '%'; r.style.setProperty('--z', z); r.classList.add('zoomed'); } } catch (e) {}
+    // Text size (Me > Settings > Text size). Normal size unless a bigger size was picked.
+    try { var z = +p.zoom || 1; if (z !== 1) { var r = document.documentElement; r.style.fontSize = (z * 100) + '%'; r.style.setProperty('--z', z); r.classList.add('zoomed'); } } catch (e) {}
   </script>
 </head>
 <body>

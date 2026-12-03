@@ -252,7 +252,7 @@ DD.TE = {
   'Pro tip': 'చిట్కా', 'Rest / wait': 'నానబెట్టడం / వేచి ఉండటం', 'Plan ahead': 'ముందే ప్లాన్ చేయండి', 'Next step': 'తర్వాతి దశ', 'Exit': 'బయటకు',
   'Back to recipe': 'వంటకానికి వెనక్కి', 'Log it again': 'మళ్ళీ నమోదు చేయండి', 'Rate it & get your stamp': 'రేటింగ్ ఇచ్చి ముద్ర పొందండి', 'Storage': 'నిల్వ',
   'Gather and prepare everything': 'అన్నీ సేకరించి సిద్ధం చేసుకోండి', 'Read aloud': 'బిగ్గరగా చదవండి',
-  'Text size': 'అక్షరాల పరిమాణం', 'Make all text bigger (phones start at 200%)': 'అక్షరాలన్నీ పెద్దవిగా చేయండి (ఫోన్‌లో 200% తో మొదలవుతుంది)',
+  'Text size': 'అక్షరాల పరిమాణం', 'Make all text bigger': 'అక్షరాలన్నీ పెద్దవిగా చేయండి',
 };
 
 // Labels that carry numbers or names. [pattern on the English text, Telugu replacement]
