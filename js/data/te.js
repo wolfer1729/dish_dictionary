@@ -257,7 +257,7 @@ DD.TE = {
   'Oil': 'నూనె', 'No added oil': 'నూనె వేయనివి', 'Low oil (1 tsp or less a serving)': 'తక్కువ నూనె (ఒక్కొక్కరికి 1 చెంచా లోపు)', 'Has an oil-free method': 'నూనె లేని పద్ధతి ఉంది',
   'Make it without oil': 'నూనె లేకుండా చేయడం', 'Oil-free cooking guide': 'నూనె లేని వంట గైడ్', 'Oil-free & low oil': 'నూనె లేని & తక్కువ నూనె వంటలు',
   'No oil, or a teaspoon a serving': 'నూనె లేకుండా, లేదా ఒక్కొక్కరికి ఒక చెంచా', 'Oil-free cooking': 'నూనె లేని వంట',
-  'Telugu kuralu (everyday curries)': 'తెలుగు కూరలు', 'Vepudu (Telugu dry fries)': 'వేపుళ్ళు', 'Pulusu (Telugu tamarind stews)': 'పులుసులు',
+  'Telugu kuralu (everyday curries)': 'తెలుగు కూరలు', 'Vepudu (Telugu dry fries)': 'వేపుళ్ళు', 'Pulusu (Telugu tamarind stews)': 'పులుసులు', 'Garelu (Telugu vadas)': 'గారెలు',
   'How to cook everyday curries, fries, pulusu and snacks with no oil (or just a teaspoon), and still get deep flavour. Many dishes in the app also have a “Make it without oil” box': 'నూనె లేకుండా (లేదా ఒక్క చెంచాతో) రోజువారీ కూరలు, వేపుళ్ళు, పులుసులు, చిరుతిళ్ళు రుచిగా ఎలా వండాలి. చాలా వంటకాల్లో “నూనె లేకుండా చేయడం” అనే భాగం కూడా ఉంది',
 };
 

@@ -38,7 +38,7 @@ Continue growing Dish Dictionary with new batches of dishes, the same way as bef
 2. Quick weeknight vegetarian dinners from any cuisine.
 3. Countries that still have only 1–2 dishes.
 
-Stop at about 1,250 dishes and ask me whether to go on. On 2026-12-16 the app had 1,188 dishes from 123 countries. The last batch was 33 everyday Telugu kuralu, vepudu and pulusulu (`js/data/telugu-home-*.js`), each with Telugu text and an oil-free method (`nooil` / `te.nooil`). New dishes should follow that format.
+Stop at about 1,250 dishes and ask me whether to go on. On 2026-12-16 the app had 1,198 dishes from 123 countries. The last batches were 33 everyday Telugu kuralu, vepudu and pulusulu, then 10 garelu (`js/data/telugu-home-1..3.js`), each with Telugu text and an oil-free method (`nooil` / `te.nooil`). telugu-home-3.js also has a `PATCH` helper that gives older dishes extra search names (`aka`) and an oil-free method after they load. New dishes should follow that format.
 
 **Second track: detailed steps + Telugu recipe text (the user asked for this on 2026-11-29)**
 Already done: tappable ingredients with an ingredient guide (`js/data/ingredients-*.js`, `#/ingredients`), a Telugu switch for menus and labels (`js/data/te.js`, `js/i18n.js`, the అ/EN button), and the Chef's library (`js/data/chef-*.js`, `#/chef`, 95 preparations).

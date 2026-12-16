@@ -1191,6 +1191,14 @@
   ADD('gourds', ['dondakaya-tomato-kura', 'beerakaya-senagapappu-kura', 'sorakaya-palu-kura', 'potlakaya-kobbari-kura', 'kakarakaya-vepudu', 'kakarakaya-pulusu', 'sorakaya-pulusu']);
   ADD('dal', ['palakura-pappu', 'mudda-pappu', 'pappu-charu']);
 
+  F('garelu', 'Garelu (Telugu vadas)', ['minapa-garelu', 'ullipaya-garelu', 'thotakura-garelu', 'cabbage-garelu', 'pesara-garelu', 'palakura-garelu', 'masala-vada', 'alasanda-vada', 'makka-garelu', 'sorakaya-garelu', 'atukula-garelu', 'rava-garelu', 'perugu-vada', 'pakam-garelu', 'medu-vada'], [
+    ['Andhra Pradesh', 'Garelu for every festival, with allam pachadi; pakam garelu in jaggery syrup for Sankranti.'],
+    ['Telangana', 'Makka garelu from fresh corn in the monsoon; many homes call all of these vadalu.'],
+    ['Tamil Nadu', 'Medu vada and paruppu vadai, dunked in sambar or rasam.'],
+    ['Karnataka', 'Uddina vade, and chana dal ambode for festivals.'],
+  ]);
+  ADD('fritters', ['minapa-garelu', 'ullipaya-garelu', 'thotakura-garelu', 'cabbage-garelu', 'pesara-garelu', 'palakura-garelu', 'sorakaya-garelu', 'atukula-garelu', 'rava-garelu']);
+
   /* ---------------- index ---------------- */
   DD.familyOf = {};
   for (const f of DD.FAMILIES) {

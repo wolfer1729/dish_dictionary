@@ -1,7 +1,7 @@
 # Tools (not part of the app)
 
 Helper scripts used to add dishes, check them and fetch photos. Run them with Node from the project folder.
-`ROOT` is the project folder, `OUT` is any temporary folder for screenshots and browser profiles (for example `tools/out`, which git ignores) and `CHROME` is the path to chrome.exe.
+`ROOT` is the project folder (give it, and `OUT`, as absolute paths for the browser tests: with a relative `OUT` Chrome cannot create its profile and the test stops with "reading 'find'"), `OUT` is any temporary folder for screenshots and browser profiles (for example `tools/out`, which git ignores) and `CHROME` is the path to chrome.exe.
 
 | Script | What it does |
 |---|---|
