@@ -207,6 +207,7 @@
     { k: 'course', label: 'Course', opts: () => Object.entries(L.course), get: (d) => [d.course] },
     { k: 'tastes', label: 'Taste', hint: 'match all', all: true, opts: () => Object.entries(L.tastes), get: (d) => d.tastes },
     { k: 'diet', label: 'Diet & allergies', hint: 'match all', all: true, opts: () => Object.entries(L.diet), get: (d) => d.diet },
+    { k: 'oil', label: 'Oil', opts: () => Object.entries(DD.OIL), get: (d) => DD.oilFlags(d) },
     { k: 'nut', label: 'Nutrition per serving', hint: 'match all', all: true, opts: () => Object.entries(DD.NUT.flags), get: (d) => DD.nutrition(d).flags },
     { k: 'level', label: 'Skill level', opts: () => Object.entries(L.level), get: (d) => [String(d.level)] },
     { k: 'source', label: 'Source', opts: () => [['mine', '👩‍🍳 My own recipes'], ['photo', '📷 Has a photo']], get: (d) => [d.mine ? 'mine' : '', d.photo ? 'photo' : ''] },
@@ -551,6 +552,8 @@
                 ${tip ? `<div class="callout tip"><b>Pro tip</b>${rich(tip)}</div>` : ''}
               </div>
             </li>`).join('')}</ol>
+
+          ${d.nooil ? `<div class="callout tip oil-free"><b>🫙 Make it without oil</b>${rich(S.prefs.lang === 'te' && d.te && d.te.nooil ? d.te.nooil : d.nooil)} <a href="#/chef?s=oilfree">Oil-free cooking guide →</a></div>` : ''}
 
           <div class="section-title"><h2>Cook like a pro</h2><span class="line"></span></div>
           <div class="pro-grid">

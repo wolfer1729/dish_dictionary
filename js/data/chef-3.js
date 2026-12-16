@@ -1,0 +1,132 @@
+/* Chef's library, part 3: oil-free cooking. Items carry Telugu steps (teSteps) and description (teWhat). */
+'use strict';
+(function () {
+  DD.CHEF.sections.unshift({ id: 'oilfree', icon: '🫙', title: 'Oil-free cooking', te: 'నూనె లేని వంట', intro: 'How to cook everyday curries, fries, pulusu and snacks with no oil (or just a teaspoon), and still get deep flavour. Many dishes in the app also have a “Make it without oil” box.' });
+  const C = (id, icon, name, te, what, teWhat, meta, ing, steps, teSteps, tips, uses) => DD.CHEF.items.push({ s: 'oilfree', id, icon, name, te, what, teWhat, meta, ing, steps, teSteps, tips: tips || [], uses: uses || '' });
+
+  C('oilfree-rules', '📏', 'How to cook without oil: the rules', 'నూనె లేకుండా వండే నియమాలు',
+    'Oil does three jobs in a curry: it stops sticking, it browns, and it carries the aroma of spices. Here is how to do each job without it.',
+    'కూరలో నూనె మూడు పనులు చేస్తుంది: అంటుకోకుండా చూస్తుంది, ఎర్రగా వేయిస్తుంది, మసాలాల వాసనను మోస్తుంది. నూనె లేకుండా ఆ మూడూ ఎలా చేయాలో ఇక్కడ ఉంది.',
+    ['rules for every dish', '', ''], [],
+    [['Use the right pan', 'A heavy-bottomed **non-stick** pan, a well-seasoned iron kadai or a clay pot, with a lid. Thin steel pans burn food without oil.'],
+      ['Medium-low heat and a lid', 'Without oil, high heat burns before it browns. Cook on medium-low and use the lid: the steam cooks the vegetables in their own water.'],
+      ['Water instead of oil (water-sauté)', 'Start onions with 2 to 3 tbsp water and a pinch of salt. Salt pulls out their juice so they soften fast. Whenever they stick, add another spoon of water and scrape the bottom: those brown bits are flavour.'],
+      ['Roast spices dry', 'Whole spices, dals and curry leaves roast beautifully in a hot dry pan (this is the dry popu). Ground spices go in with a splash of water so they do not scorch.'],
+      ['Build flavour without fat', 'Use sour (tamarind, tomato, lemon, raw mango, curd), roasted powders (dal, peanut, sesame, karam podi), fresh coconut, garlic and ginger, and finish with fresh coriander or curry leaves.'],
+      ['Steam first, roast second', 'For crisp fries, cook the vegetable covered until tender, then uncover and roast until the water is gone and it browns. An air fryer or oven does the same job.'],
+      ['Oil-free is not always fat-free', 'Coconut, peanuts, sesame, cashews and ghee all contain fat. They are good in small amounts and make oil-free food taste rich.']],
+    [['సరైన పాత్ర', 'మందపాటి అడుగు ఉన్న **నాన్-స్టిక్** బాణలి, బాగా అలవాటైన ఇనుప బాణలి లేదా మట్టి కుండ, మూతతో. నూనె లేకుండా పలుచని స్టీల్ పాత్రల్లో అడుగు మాడుతుంది.'],
+      ['సన్న-మీడియం మంట, మూత', 'నూనె లేకుండా పెద్ద మంటపై ఎర్రబడకముందే మాడుతుంది. సన్న-మీడియం మంటపై మూత పెట్టి వండండి: కూరగాయలు తమ నీటిలోనే ఆవిరిపై మగ్గుతాయి.'],
+      ['నూనెకు బదులు నీళ్ళు', 'ఉల్లిపాయలను 2-3 టేబుల్ స్పూన్ల నీళ్ళు, చిటికెడు ఉప్పుతో మొదలుపెట్టండి. ఉప్పు రసాన్ని బయటకు లాగుతుంది, త్వరగా మెత్తబడతాయి. అంటుకున్నప్పుడల్లా మరో చెంచా నీళ్ళు పోసి అడుగు గీకండి: ఆ ఎర్రని పొరే రుచి.'],
+      ['మసాలాలు పొడిగా వేయించండి', 'మసాలా దినుసులు, పప్పులు, కరివేపాకు వేడి పొడి బాణలిలో బాగా వేగుతాయి (ఇదే పొడి పోపు). పొడులు మాడకుండా కొన్ని నీళ్ళతో వేయండి.'],
+      ['కొవ్వు లేకుండా రుచి', 'పులుపు (చింతపండు, టమాటా, నిమ్మ, మామిడి, పెరుగు), వేయించిన పొడులు (పప్పు, పల్లీ, నువ్వులు, కారం పొడి), తాజా కొబ్బరి, వెల్లుల్లి, అల్లం వాడి, తాజా కొత్తిమీర లేదా కరివేపాకుతో ముగించండి.'],
+      ['ముందు ఆవిరి, తర్వాత వేపుడు', 'కరకరలాడే వేపుడుకు, కూరగాయను మూత పెట్టి మెత్తబడే వరకు మగ్గించి, తర్వాత మూత తీసి నీరు ఇంకి ఎర్రబడే వరకు వేయించండి. ఎయిర్ ఫ్రైయర్ లేదా ఓవెన్ కూడా ఇదే పని చేస్తాయి.'],
+      ['నూనె లేదంటే కొవ్వు లేదని కాదు', 'కొబ్బరి, పల్లీలు, నువ్వులు, జీడిపప్పు, నెయ్యి అన్నిటిలో కొవ్వు ఉంటుంది. తక్కువ మోతాదులో మంచివే, నూనె లేని వంటకు కమ్మదనం ఇస్తాయి.']],
+    ['If you are not strictly oil-free, 1 tsp of oil used only for the popu flavours a whole pot of curry for four people.'], '');
+
+  C('dry-popu', '🌰', 'Oil-free popu (dry tempering)', 'నూనె లేని పోపు',
+    'Mustard, dals, chilies and curry leaves roasted in a hot dry pan. It gives curries, dals and chutneys their popu aroma with no oil.',
+    'వేడి పొడి బాణలిలో వేయించిన ఆవాలు, పప్పులు, మిర్చి, కరివేపాకు. నూనె లేకుండానే కూరలు, పప్పులు, పచ్చళ్ళకు పోపు వాసన ఇస్తుంది.',
+    ['for 4 servings', 'make fresh', '2 min'],
+    [[1, 'tsp', 'mustard seeds'], [1, 'tsp', 'cumin seeds'], [1, 'tsp', 'chana dal'], [1, 'tsp', 'urad dal'], [2, '', 'dried red chilies', 'broken'], [1, 'sprig', 'curry leaves'], [1, 'pinch', 'asafoetida (hing)']],
+    [['Heat the pan dry', 'Heat a small heavy pan (iron or non-stick) on medium for 1 minute until a drop of water sizzles away instantly.'],
+      ['Pop the mustard under a lid', 'Add the mustard seeds and cover the pan at once. In 20 to 30 seconds they pop; shake the pan so they do not burn.'],
+      ['Roast the dals', 'Add the cumin, chana dal and urad dal and stir constantly for 30 to 40 seconds until the dals turn golden and smell nutty.'],
+      ['Leaves and chilies', 'Add the red chilies and curry leaves and stir until the leaves crisp and curl, about 20 seconds. Add the hing and switch off.'],
+      ['Use at once', 'Tip it straight into the curry, dal or chutney and stir. A spoon of the hot curry or dal swirled in the pan picks up every last bit.']],
+    [['పొడి బాణలి వేడి చేయండి', 'చిన్న మందపాటి బాణలి (ఇనుప లేదా నాన్-స్టిక్) మీడియం మంటపై 1 నిమిషం, చుక్క నీరు వెంటనే చుయ్యిమనేంత వేడి చేయండి.'],
+      ['ఆవాలు మూత కింద', 'ఆవాలు వేసి వెంటనే మూత పెట్టండి. 20-30 సెకన్లలో చిటపటలాడతాయి; మాడకుండా బాణలిని కదపండి.'],
+      ['పప్పులు వేయించండి', 'జీలకర్ర, శనగపప్పు, మినప్పప్పు వేసి ఆపకుండా కలుపుతూ 30-40 సెకన్లు, పప్పులు బంగారు రంగులో కమ్మని వాసన వచ్చే వరకు వేయించండి.'],
+      ['ఆకులు, మిర్చి', 'ఎండుమిర్చి, కరివేపాకు వేసి ఆకులు కరకరలాడి ముడుచుకునే వరకు సుమారు 20 సెకన్లు కలపండి. ఇంగువ వేసి స్టవ్ ఆపండి.'],
+      ['వెంటనే వాడండి', 'నేరుగా కూర, పప్పు లేదా పచ్చడిలో వేసి కలపండి. చెంచా వేడి కూర బాణలిలో తిప్పితే అంటిన పోపు అంతా వస్తుంది.']],
+    ['Curry leaves crisp better if they are completely dry: pat them with a cloth.'], 'pappu|pulusu|charu|chutney|pachadi|kura');
+
+  C('oilfree-masala', '🍅', 'Oil-free onion-tomato masala', 'నూనె లేని ఉల్లి-టమాటా మసాలా',
+    'The base of most curries, cooked down with splashes of water instead of oil. Make a batch and freeze it in cubes.',
+    'చాలా కూరలకు బేస్ అయిన మసాలాను నూనెకు బదులు నీళ్ళు చల్లుతూ మగ్గించడం. ఎక్కువ చేసి ఐస్ ట్రేలో ఫ్రీజ్ చేసుకోండి.',
+    ['about 400 g (6 curries)', '5 days in the fridge, 3 months frozen', '35 min'],
+    [[3, '', 'onions', 'finely chopped'], [0.5, 'tsp', 'salt'], [1, 'tbsp', 'ginger-garlic paste'], [2, '', 'green chilies', 'chopped'], [0.5, 'tsp', 'ground turmeric'], [1.5, 'tsp', 'chili powder'], [2, 'tsp', 'ground coriander'], [1, 'tsp', 'ground cumin'], [4, '', 'tomatoes', 'pureed'], [100, 'ml', 'water', 'in splashes']],
+    [['Sweat the onions in water', 'Put the onions, salt and 3 tbsp water in a heavy non-stick pan on medium. Cover and cook 5 minutes until soft and translucent.', 5],
+      ['Brown them slowly', 'Uncover and cook 10 to 12 minutes, stirring. Each time the onions stick and a brown film forms on the pan, add 1 to 2 tbsp water and scrape it up. Repeat until the onions are deep golden. This slow browning gives the same flavour as frying.', 12],
+      ['Ginger-garlic and spices', 'Add the ginger-garlic paste and chilies with a splash of water and stir 2 minutes until the raw smell goes. Add the ground spices with 2 tbsp water and stir 1 minute.', 3],
+      ['Cook the tomatoes down', 'Add the tomato puree and cook 10 to 12 minutes on medium-low, stirring often, until it is thick, darker and pulls away from the pan. Without oil you will not see oil separating: look for a thick, jammy paste instead.', 12],
+      ['Use or store', 'Use 3 to 4 tbsp per 2 servings of curry: add your vegetables, beans or paneer with water and simmer.']],
+    [['ఉల్లిపాయలను నీటిలో మగ్గించండి', 'ఉల్లిపాయలు, ఉప్పు, 3 టేబుల్ స్పూన్ల నీళ్ళు మందపాటి నాన్-స్టిక్ బాణలిలో మీడియం మంటపై వేయండి. మూత పెట్టి 5 నిమిషాలు మెత్తబడి పారదర్శకంగా అయ్యే వరకు మగ్గించండి.'],
+      ['నెమ్మదిగా ఎర్రబరచండి', 'మూత తీసి కలుపుతూ 10-12 నిమిషాలు వండండి. ఉల్లిపాయలు అంటుకుని అడుగున ఎర్రని పొర వచ్చినప్పుడల్లా 1-2 టేబుల్ స్పూన్ల నీళ్ళు పోసి గీకండి. ముదురు బంగారు రంగు వచ్చే వరకు ఇలా చేయండి. ఈ నెమ్మది ఎర్రబడటం వేయించినంత రుచినిస్తుంది.'],
+      ['అల్లం-వెల్లుల్లి, మసాలాలు', 'అల్లం-వెల్లుల్లి ముద్ద, మిర్చిని కొన్ని నీళ్ళతో వేసి పచ్చి వాసన పోయే వరకు 2 నిమిషాలు కలపండి. పొడులను 2 టేబుల్ స్పూన్ల నీళ్ళతో వేసి 1 నిమిషం కలపండి.'],
+      ['టమాటాలు మగ్గించండి', 'టమాటా గుజ్జు వేసి సన్న-మీడియం మంటపై తరచూ కలుపుతూ 10-12 నిమిషాలు, చిక్కగా, ముదురు రంగులో బాణలి నుండి విడిపోయే వరకు ఉడికించండి. నూనె లేనప్పుడు నూనె విడిపోవడం కనిపించదు: చిక్కని జామ్‌లాంటి ముద్ద కోసం చూడండి.'],
+      ['వాడండి లేదా నిల్వ', 'ఇద్దరికి కూరకు 3-4 టేబుల్ స్పూన్లు వాడండి: కూరగాయలు, గింజలు లేదా పనీర్, నీళ్ళు వేసి ఉడికించండి.']],
+    ['Freeze in an ice-cube tray: 3 cubes make a curry for two.'], 'kura|curry|chana|rajma|aloo|matar');
+
+  C('oilfree-cooker-kura', '🍲', 'Any curry without oil: the pressure-cooker way', 'కుక్కర్‌లో నూనె లేని కూర',
+    'Put the raw vegetables, onion, tomato and spices in the cooker with a little water, cook, then finish with a dry popu. Works for most kuralu, dals and pulusulu.',
+    'పచ్చి కూరగాయలు, ఉల్లిపాయ, టమాటా, మసాలాలను కొన్ని నీళ్ళతో కుక్కర్‌లో వేసి ఉడికించి, పొడి పోపుతో ముగించడం. చాలా కూరలు, పప్పులు, పులుసులకు పనిచేస్తుంది.',
+    ['4 servings', '2 days in the fridge', '25 min'],
+    [[500, 'g', 'vegetables', 'potato, beans, cauliflower, gourd, peas, cut in even pieces'], [1, '', 'onion', 'chopped'], [2, '', 'tomatoes', 'chopped'], [2, '', 'green chilies', 'slit'], [1, 'tsp', 'ginger-garlic paste'], [0.5, 'tsp', 'ground turmeric'], [1, 'tsp', 'chili powder'], [1, 'tsp', 'ground coriander'], [1, 'tsp', 'salt'], [150, 'ml', 'water'], [0.5, 'tsp', 'garam masala'], [2, 'tbsp', 'cilantro']],
+    [['Layer in the cooker', 'Put the onion, tomatoes, chilies and ginger-garlic paste at the bottom of the cooker, then the vegetables, spices, salt and water on top. The juicy layer at the bottom stops anything from burning.'],
+      ['Cook', 'Cook 2 whistles on medium (3 for potatoes or beans), then let the pressure drop on its own.', 10],
+      ['Cook off the water', 'Open and stir. If there is too much liquid, boil uncovered 3 to 5 minutes, mashing a few pieces to thicken the gravy.', 4],
+      ['Dry popu and finish', 'Make a dry popu (see “Oil-free popu”) and stir it in with the garam masala and coriander.']],
+    [['కుక్కర్‌లో పొరలుగా', 'కుక్కర్ అడుగున ఉల్లిపాయ, టమాటాలు, మిర్చి, అల్లం-వెల్లుల్లి ముద్ద వేసి, పైన కూరగాయలు, మసాలాలు, ఉప్పు, నీళ్ళు వేయండి. అడుగున ఉండే రసమైన పొర ఏదీ మాడకుండా కాపాడుతుంది.'],
+      ['ఉడికించండి', 'మీడియం మంటపై 2 విజిల్స్ (ఆలుగడ్డ, బీన్స్ అయితే 3) రానిచ్చి, ప్రెషర్ దానంతట అదే పోనివ్వండి.'],
+      ['నీరు ఇంకించండి', 'తెరిచి కలపండి. నీరు ఎక్కువైతే మూత లేకుండా 3-5 నిమిషాలు మరిగిస్తూ కొన్ని ముక్కలు నలిపి గ్రేవీని చిక్కబరచండి.'],
+      ['పొడి పోపు, ముగింపు', 'పొడి పోపు (“నూనె లేని పోపు” చూడండి) పెట్టి, గరం మసాలా, కొత్తిమీరతో కలపండి.']],
+    ['Cut everything the same size so it cooks evenly.', 'Add delicate vegetables (peas, capsicum) after opening the cooker and simmer 3 minutes.'], 'kura|curry|aloo|matar|sabzi');
+
+  C('oilfree-vepudu', '🔥', 'Crispy fries (vepudu) without oil', 'నూనె లేని వేపుడు',
+    'Three ways to get browned, crisp vegetable fries with no oil: steam-then-roast in a pan, the air fryer, and the oven.',
+    'నూనె లేకుండా ఎర్రగా, కరకరలాడే వేపుడుకు మూడు మార్గాలు: బాణలిలో ముందు ఆవిరి తర్వాత వేయించడం, ఎయిర్ ఫ్రైయర్, ఓవెన్.',
+    ['any vegetable fry', 'eat fresh', '20–30 min'],
+    [[500, 'g', 'vegetables', 'potato, okra, raw banana, taro, brinjal, ivy gourd, cut small and even'], [0.25, 'tsp', 'ground turmeric'], [0.75, 'tsp', 'salt'], [1.5, 'tsp', 'chili powder'], [0.5, 'tsp', 'ground cumin']],
+    [['Pan: steam first', 'Put the vegetable in a wide non-stick pan with the turmeric, salt and 3 tbsp water. Cover and cook on low until just tender (potato 8 to 10 minutes, raw banana 6, brinjal 5). Okra needs no water and no lid.', 8],
+      ['Pan: then roast', 'Uncover, turn the heat to medium and spread the pieces out. Leave them 2 minutes, then turn. Repeat for 8 to 12 minutes until the water is gone and they brown in spots.', 10],
+      ['Air fryer', 'Toss the cut vegetable with the turmeric and salt (a spray of water helps the spices stick). Air-fry at 190 to 200 °C for 15 to 20 minutes, shaking the basket every 5 minutes.', 18],
+      ['Oven', 'Spread on a baking tray lined with baking paper in one layer. Bake at 220 °C for 20 to 30 minutes, turning once halfway.', 25],
+      ['Spice it', 'Toss the hot vegetables with the chili powder, cumin and a dry popu, or with karam podi or kobbari karam. Spices stick best while the vegetables are hot.']],
+    [['బాణలి: ముందు ఆవిరి', 'కూరగాయను పసుపు, ఉప్పు, 3 టేబుల్ స్పూన్ల నీళ్ళతో వెడల్పాటి నాన్-స్టిక్ బాణలిలో వేయండి. మూత పెట్టి సన్న మంటపై మెత్తబడే వరకు మగ్గించండి (ఆలుగడ్డ 8-10 నిమిషాలు, అరటికాయ 6, వంకాయ 5). బెండకాయకు నీళ్ళు, మూత వద్దు.'],
+      ['బాణలి: తర్వాత వేయించండి', 'మూత తీసి మంట మీడియంకు పెంచి ముక్కలను పరచండి. 2 నిమిషాలు కదపకుండా ఉంచి, తర్వాత తిప్పండి. నీరు ఇంకి ఎర్రని మచ్చలు వచ్చే వరకు 8-12 నిమిషాలు ఇలా చేయండి.'],
+      ['ఎయిర్ ఫ్రైయర్', 'తరిగిన కూరగాయకు పసుపు, ఉప్పు పట్టించండి (కొంచెం నీళ్ళు చిలకరిస్తే మసాలా అంటుకుంటుంది). 190-200 °C వద్ద 15-20 నిమిషాలు, ప్రతి 5 నిమిషాలకు బుట్ట కదుపుతూ వేయించండి.'],
+      ['ఓవెన్', 'బేకింగ్ పేపర్ వేసిన ట్రేలో ఒకే వరుసలో పరచండి. 220 °C వద్ద 20-30 నిమిషాలు, మధ్యలో ఒకసారి తిప్పుతూ బేక్ చేయండి.'],
+      ['మసాలా పట్టించండి', 'వేడి కూరగాయలకు కారం, జీలకర్ర పొడి, పొడి పోపు, లేదా కారం పొడి / కొబ్బరి కారం పట్టించండి. వేడిగా ఉన్నప్పుడే మసాలా బాగా అంటుకుంటుంది.']],
+    ['Cut pieces small and even, and never crowd the pan or basket.', 'Dry the vegetables well after washing: water on the surface steams instead of browning.'], 'vepudu|fry|aloo|bhindi');
+
+  C('oilfree-pulusu', '🟤', 'Pulusu, sambar and rasam without oil', 'నూనె లేని పులుసు, సాంబారు, చారు',
+    'Tamarind stews are cooked in water anyway; only the popu needs a change.',
+    'చింతపండు పులుసులు ఎలాగూ నీటిలోనే ఉడుకుతాయి; పోపు ఒక్కటే మార్చాలి.',
+    ['any pulusu, sambar or charu', '', ''], [],
+    [['Skip frying the vegetables', 'Boil the vegetables straight in the tamarind water with the onion, chilies, spices, jaggery and salt until tender. They taste fresher this way.'],
+      ['Roast the powders', 'If the recipe has sambar or rasam powder, toast it in a dry pan for 30 seconds before adding it: it smells stronger.'],
+      ['Thicken', 'Thicken with a rice-flour slurry, or mash a few of the vegetable pieces.'],
+      ['Dry popu with fenugreek', 'Make a dry popu with mustard, a few fenugreek seeds (only until golden), red chilies, curry leaves and hing, and stir it in. Cover the pot for 5 minutes so the aroma soaks in.']],
+    [['కూరగాయలు వేయించకండి', 'కూరగాయలను నేరుగా చింతపండు నీళ్ళలో ఉల్లిపాయ, మిర్చి, మసాలాలు, బెల్లం, ఉప్పుతో మెత్తబడే వరకు ఉడికించండి. ఇలా ఇంకా తాజా రుచి వస్తుంది.'],
+      ['పొడులు వేయించండి', 'సాంబారు లేదా రసం పొడి ఉంటే, వేసే ముందు పొడి బాణలిలో 30 సెకన్లు వేయించండి: వాసన ఇంకా బాగుంటుంది.'],
+      ['చిక్కబరచండి', 'బియ్యప్పిండి నీళ్ళతో లేదా కొన్ని కూరగాయ ముక్కలు నలిపి చిక్కబరచండి.'],
+      ['మెంతులతో పొడి పోపు', 'ఆవాలు, కొన్ని మెంతులు (బంగారు రంగు వరకే), ఎండుమిర్చి, కరివేపాకు, ఇంగువతో పొడి పోపు పెట్టి కలపండి. వాసన ఇంకేలా గిన్నెకు 5 నిమిషాలు మూత పెట్టండి.']],
+    [], 'pulusu|sambar|rasam|charu');
+
+  C('oilfree-snacks', '🍘', 'Snacks without deep-frying', 'వేయించకుండా చిరుతిళ్ళు',
+    'Punugulu, vadas, bajjis and samosas can be made in a paniyaram (appe) pan, an air fryer or the oven with no oil or just a brush.',
+    'పునుగులు, వడలు, బజ్జీలు, సమోసాలను గుంట పొంగనాల పెనం, ఎయిర్ ఫ్రైయర్ లేదా ఓవెన్‌లో నూనె లేకుండా లేదా కొంచెం రాసి చేయవచ్చు.',
+    ['any fritter or pastry', 'eat fresh', '20–30 min'], [],
+    [['Paniyaram (appe) pan for batters', 'For punugulu, vada and bonda batters: heat a non-stick paniyaram pan on medium, fill each cup three-quarters, cover and cook 3 to 4 minutes until golden underneath, then turn with a skewer and cook 2 to 3 minutes more.', 7],
+      ['Air fryer for vadas and pakoras', 'Shape vadas or pakoras a little flatter than usual, place them on baking paper in the basket and air-fry at 190 °C for 12 to 15 minutes, turning halfway.', 14],
+      ['Oven for samosas and bajjis', 'Bake shaped samosas or batter-coated chilies on a lined tray at 200 °C for 20 to 25 minutes until golden, turning once.', 22],
+      ['Expect a different texture', 'Oil-free snacks are crisp outside and soft inside, but not as puffy or as crunchy as deep-fried ones. Thicker batters with a spoon of rice flour hold their shape best.']],
+    [['పిండి వంటలకు గుంట పొంగనాల పెనం', 'పునుగులు, వడ, బోండా పిండికి: నాన్-స్టిక్ గుంట పెనాన్ని మీడియం మంటపై వేడి చేసి, ప్రతి గుంటను మూడొంతులు నింపి, మూత పెట్టి 3-4 నిమిషాలు కింద బంగారు రంగు వచ్చే వరకు కాల్చి, పుల్లతో తిప్పి మరో 2-3 నిమిషాలు కాల్చండి.'],
+      ['వడలు, పకోడీలకు ఎయిర్ ఫ్రైయర్', 'వడలు లేదా పకోడీలను మామూలు కంటే కొంచెం చదునుగా చేసి, బుట్టలో బేకింగ్ పేపర్‌పై పెట్టి 190 °C వద్ద 12-15 నిమిషాలు, మధ్యలో తిప్పుతూ వేయించండి.'],
+      ['సమోసా, బజ్జీలకు ఓవెన్', 'సమోసాలు లేదా పిండి పట్టించిన మిరపకాయలను పేపర్ వేసిన ట్రేలో 200 °C వద్ద 20-25 నిమిషాలు, ఒకసారి తిప్పుతూ బంగారు రంగు వరకు బేక్ చేయండి.'],
+      ['రుచి కొంచెం వేరు', 'నూనె లేని చిరుతిళ్ళు బయట కరకరలాడుతూ లోపల మెత్తగా ఉంటాయి, కానీ నూనెలో వేయించినంత పొంగవు, కరకరలాడవు. చెంచా బియ్యప్పిండి కలిపిన చిక్కని పిండితో ఆకారం బాగా నిలుస్తుంది.']],
+    [], 'punugulu|vada|bajji|pakora|samosa|bonda');
+
+  // Telugu info boxes and tips; tighter dish links for the fries guide
+  const TE_EXTRA = {
+    'oilfree-rules': { teMeta: ['ప్రతి వంటకు నియమాలు', '', ''], teTips: ['పూర్తిగా నూనె మానకపోతే, పోపుకు మాత్రమే 1 చెంచా నూనె వాడితే నలుగురి కూరకు సరిపడా రుచి వస్తుంది.'] },
+    'dry-popu': { teMeta: ['నలుగురికి', 'అప్పటికప్పుడే చేయండి', '2 ని.'], teTips: ['కరివేపాకు పూర్తిగా పొడిగా ఉంటే బాగా కరకరలాడుతుంది: బట్టతో తుడవండి.'] },
+    'oilfree-masala': { teMeta: ['సుమారు 400 గ్రా (6 కూరలకు)', 'ఫ్రిజ్‌లో 5 రోజులు, ఫ్రీజర్‌లో 3 నెలలు', '35 ని.'], teTips: ['ఐస్ ట్రేలో ఫ్రీజ్ చేయండి: 3 ముక్కలతో ఇద్దరికి కూర.'] },
+    'oilfree-cooker-kura': { teMeta: ['నలుగురికి', 'ఫ్రిజ్‌లో 2 రోజులు', '25 ని.'], teTips: ['అన్నీ ఒకే పరిమాణంలో కోయండి, సమానంగా ఉడుకుతాయి.', 'మెత్తని కూరగాయలు (బఠాణీ, క్యాప్సికమ్) కుక్కర్ తెరిచాక వేసి 3 నిమిషాలు ఉడికించండి.'] },
+    'oilfree-vepudu': { teMeta: ['ఏ కూరగాయ వేపుడైనా', 'వెంటనే తినండి', '20–30 ని.'], teTips: ['ముక్కలు చిన్నగా, సమానంగా కోయండి; బాణలి లేదా బుట్టలో కిక్కిరిసి వేయకండి.', 'కడిగాక కూరగాయలను బాగా తుడవండి: పైన నీరుంటే ఎర్రబడకుండా ఆవిరిపై మగ్గుతాయి.'], uses: 'vepudu|poriyal|thoran|bhindi masala|aloo gobi|jeera aloo' },
+    'oilfree-pulusu': { teMeta: ['ఏ పులుసు, సాంబారు, చారు అయినా', '', ''] },
+    'oilfree-snacks': { teMeta: ['ఏ పకోడీ, పిండి వంటైనా', 'వెంటనే తినండి', '20–30 ని.'] },
+  };
+  DD.CHEF.items.forEach((x) => { if (TE_EXTRA[x.id]) Object.assign(x, TE_EXTRA[x.id]); });
+})();

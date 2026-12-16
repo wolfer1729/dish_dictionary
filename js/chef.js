@@ -17,7 +17,8 @@
   function dishesFor(x) {
     if (!x.uses) return [];
     const re = new RegExp(x.uses, 'i');
-    return DD.pool().filter((d) => re.test(d.name)).slice(0, 12);
+    // vegetarian and egg dishes only, vegetarian first
+    return DD.pool().filter((d) => re.test(d.name) && d.vclass !== 'nonveg').sort((a, b) => (a.vclass === 'veg' ? 0 : 1) - (b.vclass === 'veg' ? 0 : 1)).slice(0, 12);
   }
 
   V.chefLibrary = function () {
@@ -54,7 +55,8 @@
     const s = secById[x.s] || {};
     const sib = CH.items.filter((y) => y.s === x.s);
     const i = sib.indexOf(x), prev = sib[i - 1], next = sib[i + 1];
-    const meta = [['🍽️', 'Makes', x.meta[0]], ['🧊', 'Keeps', x.meta[1]], ['⏱', 'Time', x.meta[2]]].filter((m) => m[2]);
+    const xm = te() && x.teMeta ? x.teMeta : x.meta, tips = te() && x.teTips ? x.teTips : x.tips;
+    const meta = [['🍽️', 'Makes', xm[0]], ['🧊', 'Keeps', xm[1]], ['⏱', 'Time', xm[2]]].filter((m) => m[2]);
     const uses = dishesFor(x);
     const body = x.table
       ? `<div class="panel chef-table-wrap"><table class="chef-table"><tbody>${x.table.map((r) => `<tr><th>${esc(r[0])}</th><td><b>${esc(r[1]).replace(/(\d)°/g, '$1⁠°')}</b></td><td class="muted">${esc(r[2] || '')}</td></tr>`).join('')}</tbody></table></div>`
@@ -63,7 +65,7 @@
             <p class="small muted" style="margin:10px 0 0">Tap an underlined ingredient to see what it is.</p></aside>` : ''}
           <div class="chef-method">
             <div class="section-title" style="margin-top:0"><h2>${x.ing.length ? 'Method' : 'The rules'}</h2><span class="line"></span></div>
-            <ol class="steps">${x.steps.map(([t, txt], n) => `
+            <ol class="steps">${(te() && x.teSteps && x.teSteps.length === x.steps.length ? x.teSteps : x.steps).map(([t, txt], n) => `
               <li class="step"><div class="step-n" aria-hidden="true"><span>${n + 1}</span></div>
                 <div><h4>${esc(t)}</h4><p>${rich(txt)}</p></div></li>`).join('')}</ol>
           </div>
@@ -75,11 +77,11 @@
       <div class="page-head chef-head"><p class="eyebrow">${s.icon || ''} ${esc(title(s))}</p>
         <h1><span class="chef-ico">${x.icon}</span> ${esc(title(x))}</h1>
         ${sub(x) ? `<p class="chef-sub">${esc(sub(x))}</p>` : `<p class="chef-sub" lang="te">${esc(x.te || '')}</p>`}
-        <p class="lead">${esc(x.what)}</p>
+        <p class="lead">${esc(te() && x.teWhat ? x.teWhat : x.what)}</p>
         ${meta.length ? `<div class="chef-meta">${meta.map(([ic, l, v]) => `<div><small>${ic} ${l}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
       </div>
       ${body}
-      ${x.tips.length ? `<div class="pro-card tips chef-tips"><h3>💡 Chef's secrets</h3><ul>${x.tips.map((t) => `<li>${rich(t)}</li>`).join('')}</ul></div>` : ''}
+      ${tips.length ? `<div class="pro-card tips chef-tips"><h3>💡 Chef's secrets</h3><ul>${tips.map((t) => `<li>${rich(t)}</li>`).join('')}</ul></div>` : ''}
       ${uses.length ? `<div class="section-title"><h2>Use it in</h2><span class="line"></span></div>
         <div class="ing-uses">${uses.map((d) => `<a href="#/dish/${d.id}"><span>${d.emoji}</span>${esc(d.name)}</a>`).join('')}</div>` : ''}
       <div class="lesson-nav" style="margin-top:28px">${prev ? `<a class="btn ghost" href="#/chef/${prev.id}">← ${esc(title(prev))}</a>` : '<span></span>'}${next ? `<a class="btn" href="#/chef/${next.id}">${esc(title(next))} →</a>` : `<a class="btn" href="#/chef">👨‍🍳 Chef's library</a>`}</div>`,

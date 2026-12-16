@@ -71,6 +71,7 @@
     { icon: '🎉', t: 'Feeding a crowd', s: 'Scales up, crowd-pleasing', q: 'tags=party' },
     { icon: '💰', t: 'Tight budget', s: 'Cheap ingredients, big flavor', q: 'tags=budget' },
     { icon: '🥗', t: 'Eating light', s: 'Fresh and good for you', q: 'tags=healthy' },
+    { icon: '🫙', t: 'Oil-free & low oil', s: 'No oil, or a teaspoon a serving', q: 'oil=low,method' },
     { icon: '🌱', t: 'Plant-based', s: 'Vegan dishes from everywhere', q: 'diet=vegan' },
     { icon: '🧒', t: 'Kids at the table', s: 'Mild and friendly flavors', q: 'tags=kids&heat=1' },
     { icon: '🌧️', t: 'Rainy day', s: 'Soups, stews and slow pots', q: 'tags=rainy-day' },
@@ -153,6 +154,25 @@
     const t = S.prefs.lang === 'te' && d.te && d.te.steps && d.te.steps.length === d.steps.length ? d.te.steps : null;
     return t ? d.steps.map((s, i) => [t[i][0], t[i][1], s[2], s[3] ? t[i][2] || s[3] : t[i][2]]) : d.steps;
   };
+  /** Oil per serving from the ingredient list: 'none' (no added oil), 'low' (1 tsp or less, includes none), 'method' (an oil-free method is given). */
+  const OIL_RE = /\b(oil|ghee|butter|vanaspati|dalda)\b/i, NOT_OIL = /(peanut|almond|cashew|nut|apple|cocoa|shea) butter|butter ?(beans|scotch|nut|milk)|oil spray/i;
+  const ML = { tbsp: 15, tsp: 5, ml: 1, l: 1000, cup: 240, g: 1, kg: 1000 };
+  DD.oilFlags = function (d) {
+    if (d._oil) return d._oil;
+    let ml = 0, fry = false;
+    for (const [q, u, n, note] of d.items) {
+      if (!OIL_RE.test(n) || NOT_OIL.test(n)) continue;
+      if (/fry|frying/i.test((note || '') + ' ' + n) || u === 'l') fry = true;
+      ml += q == null ? 2 : q * (ML[u] || 5);
+    }
+    const per = ml / (d.serves || 1), out = [];
+    if (!fry && ml === 0) out.push('none');
+    if (!fry && per <= 5) out.push('low');
+    if (d.nooil) out.push('method');
+    d._oil = out;
+    return out;
+  };
+  DD.OIL = { none: '🚫 No added oil', low: '💧 Low oil (1 tsp or less a serving)', method: '🫙 Has an oil-free method' };
   /** The text size in use (the saved choice, normal by default). */
   DD.zoomNow = () => +S.prefs.zoom || 1;
   DD.teName = (d) => (S.prefs.lang === 'te' && d.te && d.te.name ? d.te.name : '');

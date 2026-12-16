@@ -1136,3 +1136,7 @@ html.zoomed .ml { white-space: normal; min-width: 0; }
   html.zoomed .passport { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; }
   html.zoomed .stamp { overflow-wrap: break-word; }
 }
+
+/* Oil-free box on dish pages */
+.callout.oil-free { margin: 18px 0 8px; }
+.callout.oil-free a { font-weight: 700; color: var(--accent); text-decoration: none; white-space: nowrap; }

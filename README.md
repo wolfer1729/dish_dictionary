@@ -2,7 +2,7 @@
 
 A world recipe app that teaches a complete beginner to cook like a professional, and runs **completely offline** on your PC.
 
-- **1155 dishes from 123 countries**: 512 Indian (dhaba, Mughlai, tandoori, South Indian, Indo-Chinese, chaat, ghar ka khana, mithai, from 41 states, cities and regions) and 156 Continental.
+- **1188 dishes from 123 countries**: 545 Indian (dhaba, Mughlai, tandoori, South Indian, Indo-Chinese, chaat, ghar ka khana, mithai, from 41 states, cities and regions) and 156 Continental.
 - **882 pure-veg dishes**, plus 186 with egg. There are **no beef or veal dishes**, and a built-in guard rejects any recipe containing them.
 - **Every course**: mains, soups, starters, salads, sides, chutneys and dips, breads, breakfasts, snacks and street food, desserts and drinks.
 - **Nutrition for every dish**: calories, protein, carbs, fat, fibre, sugar and sodium per serving or for the whole recipe, with filters and sorting.

@@ -35,7 +35,20 @@ for (const [id, det] of Object.entries(DD.DETAIL || {})) {
     });
   }
 }
+// inline Telugu (te inside the dish itself) and oil-free text
+for (const d of DD.dishes) {
+  if (!d.te || (DD.DETAIL || {})[d.id]) continue;
+  teCount++;
+  if (!TE.test(d.te.name || '') || !TE.test(d.te.desc || '')) problems.push(d.id + ': Telugu name or description missing');
+  if (!d.te.steps || d.te.steps.length !== d.steps.length) problems.push(d.id + ': ' + (d.te.steps ? d.te.steps.length : 0) + ' Telugu steps for ' + d.steps.length + ' English steps');
+  (d.te.steps || []).forEach((st, i) => { if (!TE.test(st[0]) || !TE.test(st[1])) problems.push(d.id + ' te step ' + (i + 1) + ': not Telugu'); techOk(st[1], d.id + ' te step ' + (i + 1)); if (d.steps[i] && d.steps[i][3] && !st[2]) problems.push(d.id + ' te step ' + (i + 1) + ': English has a tip, Telugu does not'); });
+  d.steps.forEach((st, i) => techOk(st[1], d.id + ' step ' + (i + 1)));
+  if (d.nooil && !(d.te.nooil && TE.test(d.te.nooil))) problems.push(d.id + ': oil-free method has no Telugu');
+}
+for (const x of (DD.CHEF ? DD.CHEF.items : [])) if (x.teSteps && x.teSteps.length !== x.steps.length) problems.push('chef ' + x.id + ': ' + x.teSteps.length + ' Telugu steps for ' + x.steps.length);
+const withTe = DD.dishes.filter((d) => d.te).length, withNoOil = DD.dishes.filter((d) => d.nooil).length;
 const india = DD.dishes.filter((d) => d.country === 'India');
 const done = Object.keys(DD.DETAIL || {}).filter((id) => DD.byId[id]);
 console.log(`Detailed dishes: ${done.length} (${teCount} with Telugu) · Indian dishes done: ${done.filter((id) => DD.byId[id].country === 'India').length} of ${india.length} · ${rewritten} with rewritten English steps (avg ${Math.round(words / Math.max(1, rewritten))} words)`);
+console.log('Dishes with Telugu text: ' + withTe + ' · with an oil-free method: ' + withNoOil);
 console.log(problems.length ? problems.join('\n') : 'NO PROBLEMS');

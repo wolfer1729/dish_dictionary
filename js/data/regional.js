@@ -1171,6 +1171,26 @@
   ADD('gram-flour', ['oats-chilla']);
   ADD('pancakes', ['oats-chilla']);
 
+  /* ---------------- Telugu home cooking ---------------- */
+  F('telugu-kura', 'Telugu kuralu (everyday curries)', ['tomato-kura', 'bendakaya-kura', 'chamagadda-kura', 'vankaya-tomato-kura', 'alugadda-tomato-kura', 'dondakaya-tomato-kura', 'beerakaya-senagapappu-kura', 'sorakaya-palu-kura', 'potlakaya-kobbari-kura', 'cabbage-pesarapappu-kura', 'beans-carrot-kura', 'cauliflower-batani-kura', 'capsicum-senagapindi-kura', 'chikkudukaya-alugadda-kura', 'goruchikkudu-palli-kura', 'kanda-bachali-kura', 'gutti-vankaya', 'meal-maker-curry'], [
+    ['Godavari', 'Kanda bachali and aava pettina kuralu: curries finished with raw mustard paste.'],
+    ['Rayalaseema', 'Hotter curries with more red chili and less coconut.'],
+    ['Telangana', 'Curries thickened with roasted besan, peanut or sesame powder.'],
+  ]);
+  F('vepudu', 'Vepudu (Telugu dry fries)', ['bendakaya-vepudu', 'chamagadda-vepudu', 'vankaya-vepudu', 'alugadda-vepudu', 'aratikaya-vepudu', 'kakarakaya-vepudu', 'thotakura-vepudu', 'dondakaya-vepudu', 'aloo-vellulli-karam'], [
+    ['Andhra Pradesh', 'Finished with karam podi or kobbari karam for a spicy crust.'],
+    ['Tamil Nadu', 'Poriyal and varuval: dry vegetables with coconut or roasted spice powder.'],
+    ['Kerala', 'Mezhukkupuratti: vegetables tossed in coconut oil with crushed shallots.'],
+  ]);
+  F('pulusu', 'Pulusu (Telugu tamarind stews)', ['chamagadda-pulusu', 'vankaya-pulusu', 'sorakaya-pulusu', 'kakarakaya-pulusu', 'mulakkada-pulusu', 'gummadikaya-pulusu', 'mukkala-pulusu', 'bendakaya-pulusu', 'majjiga-pulusu', 'pacchi-pulusu'], [
+    ['Tamil Nadu', 'Vathal and kara kuzhambu: thicker tamarind gravies with sun-dried vegetables.'],
+    ['Karnataka', 'Huli and gojju: tamarind curries with jaggery and spice powder.'],
+  ]);
+  ADD('potato', ['alugadda-tomato-kura', 'alugadda-vepudu', 'chikkudukaya-alugadda-kura']);
+  ADD('brinjal', ['vankaya-tomato-kura', 'vankaya-vepudu', 'vankaya-pulusu']);
+  ADD('gourds', ['dondakaya-tomato-kura', 'beerakaya-senagapappu-kura', 'sorakaya-palu-kura', 'potlakaya-kobbari-kura', 'kakarakaya-vepudu', 'kakarakaya-pulusu', 'sorakaya-pulusu']);
+  ADD('dal', ['palakura-pappu', 'mudda-pappu', 'pappu-charu']);
+
   /* ---------------- index ---------------- */
   DD.familyOf = {};
   for (const f of DD.FAMILIES) {

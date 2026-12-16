@@ -38,7 +38,7 @@ Continue growing Dish Dictionary with new batches of dishes, the same way as bef
 2. Quick weeknight vegetarian dinners from any cuisine.
 3. Countries that still have only 1–2 dishes.
 
-Stop at about 1,250 dishes and ask me whether to go on. On 2026-11-29 the app had 1,155 dishes from 123 countries (pizzas, burgers, sandwiches, soups and a Countries page added).
+Stop at about 1,250 dishes and ask me whether to go on. On 2026-12-16 the app had 1,188 dishes from 123 countries. The last batch was 33 everyday Telugu kuralu, vepudu and pulusulu (`js/data/telugu-home-*.js`), each with Telugu text and an oil-free method (`nooil` / `te.nooil`). New dishes should follow that format.
 
 **Second track: detailed steps + Telugu recipe text (the user asked for this on 2026-11-29)**
 Already done: tappable ingredients with an ingredient guide (`js/data/ingredients-*.js`, `#/ingredients`), a Telugu switch for menus and labels (`js/data/te.js`, `js/i18n.js`, the అ/EN button), and the Chef's library (`js/data/chef-*.js`, `#/chef`, 95 preparations).
@@ -56,3 +56,8 @@ Progress on 2026-11-29: 86 of 512 Indian dishes done, in `js/data/detail-1.js` t
 6. Commit, and ask me before pushing.
 - New interface labels go in `js/data/te.js`. Check them with `node tools/uitext.js ROOT OUT BROWSER te`.
 - When writing regex patterns into `te.js` with a script, check that the backslashes survive (`\d`, not `d`). This broke three times.
+
+**Oil-free cooking (added 2026-12-16)**
+- Explore has an **Oil** filter (no added oil / low oil / has an oil-free method), worked out from each recipe's ingredients by `DD.oilFlags` in `js/core.js`. The home page has an "Oil-free & low oil" tile.
+- Dishes can have `nooil: 'English method'` and `te.nooil: 'Telugu method'`; the dish page then shows a "Make it without oil" box.
+- The Chef's library has an "Oil-free cooking" section (`js/data/chef-3.js`) with Telugu steps (`teSteps`, `teWhat`, `teTips`, `teMeta`).
